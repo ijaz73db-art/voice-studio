@@ -1,304 +1,1439 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وائس اسٹوڈیو</title>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>VoicePro Ultra Studio</title>
+
 <style>
-  body{font-family:system-ui,sans-serif;background:#12141a;color:#eee;margin:0 auto;padding:16px;max-width:520px;line-height:1.9}
-  h1{font-size:22px;text-align:center;margin:8px 0 4px}
-  #status{text-align:center;background:#1e222c;border-radius:10px;padding:10px;margin:10px 0;min-height:28px}
-  button,.filebtn{display:block;width:100%;box-sizing:border-box;padding:14px;margin:8px 0;border:0;border-radius:10px;font-size:17px;color:#fff;background:#34495e;text-align:center;font-family:inherit}
-  #rec{background:#c0392b} #go{background:#27ae60}
-  button:disabled{opacity:.4}
-  .card{background:#1e222c;border-radius:10px;padding:12px;margin:10px 0}
-  select,input[type=range]{width:100%;font-size:16px;font-family:inherit}
-  select{padding:8px;border-radius:8px}
-  audio{width:100%;margin-top:6px}
-  a#dl{display:none;background:#2980b9;color:#fff;text-decoration:none;padding:14px;border-radius:10px;text-align:center;margin:8px 0}
-  input[type=file]{display:none}
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+ --bg:#070a10;
+ --card:#101722;
+ --line:#233044;
+ --muted:#96a7be;
+ --green:#44efc0;
+ --purple:#9166ff;
+}
+
+body{
+ margin:0;
+ color:#f5f7ff;
+ background:
+ radial-gradient(ellipse at top,#17243b,transparent 55%),
+ var(--bg);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+
+.app{
+ max-width:880px;
+ margin:auto;
+ padding:12px;
+}
+
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 0 16px;
+}
+
+.brand{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:1px;
+ direction:ltr;
+ color:white;
+}
+
+.subtitle{
+ color:var(--green);
+ font-size:10px;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+
+.card{
+ border:1px solid var(--line);
+ background:#101722ed;
+ border-radius:20px;
+ padding:15px;
+ margin-bottom:12px;
+ min-width:0;
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+button,select{
+ border:1px solid #30415b;
+ background:#1a2639;
+ color:white;
+ padding:11px;
+ border-radius:12px;
+ font-size:14px;
+ min-height:43px;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+
+button:active{
+ transform:scale(.98);
+}
+
+button:disabled,select:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+}
+
+.row{
+ display:flex;
+ gap:8px;
+ margin:10px 0;
+}
+
+.row>*{
+ flex:1;
+ min-width:0;
+}
+
+select{
+ width:100%;
+ background:#182338;
+ color:#f5d48c;
+ font-weight:bold;
+ direction:ltr;
+}
+
+#lock{
+ color:#fbd482;
+ font-size:12px;
+}
+
+#record{
+ background:#40212d;
+ color:#ff9eaa;
+ border-color:#743848;
+}
+
+#upload{
+ background:#133933;
+ color:#74ffda;
+}
+
+#enhance{
+ background:linear-gradient(110deg,#7044fa,#086ed8);
+ font-size:17px;
+ font-weight:bold;
+ border:none;
+ width:100%;
+ min-height:54px;
+ margin:9px 0;
+ box-shadow:0 6px 24px #6030ff30;
+}
+
+#download{
+ width:100%;
+ background:linear-gradient(110deg,#087659,#0c9574);
+ border:none;
+ font-weight:bold;
+ margin-top:10px;
+}
+
+#status{
+ font-size:13px;
+ color:var(--green);
+ line-height:1.8;
+ min-height:25px;
+ overflow-wrap:anywhere;
+}
+
+#filename{
+ font-size:12px;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+ margin-bottom:6px;
+}
+
+canvas{
+ width:100%;
+ height:78px;
+ background:#070d16;
+ border-radius:12px;
+ display:block;
+}
+
+audio{
+ width:100%;
+ height:40px;
+ margin-top:10px;
+ display:block;
+}
+
+.active{
+ background:#174a40;
+ border-color:#39d7ad;
+ color:#74ffdb;
+}
+
+progress{
+ width:100%;
+ height:7px;
+ accent-color:#41ebbf;
+}
+
+details{
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:12px;
+}
+
+summary{
+ cursor:pointer;
+ font-size:14px;
+ color:#adbfdf;
+}
+
+.control{
+ margin-top:14px;
+}
+
+.control label{
+ display:flex;
+ justify-content:space-between;
+ font-size:13px;
+ color:#cfdbec;
+}
+
+input[type=range]{
+ width:100%;
+ height:20px;
+ accent-color:#45edbe;
+ direction:ltr;
+ margin:5px 0 0;
+}
+
+input[type=range]:disabled{
+ opacity:.55;
+}
+
+.features{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+ margin:12px 0;
+}
+
+.feature{
+ font-size:12px;
+ background:#14232a;
+ color:#86e6ce;
+ border-radius:9px;
+ padding:10px 7px;
+}
+
+.note{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+h3{
+ margin:0 0 10px;
+ font-size:15px;
+}
+
+#timer{
+ text-align:center;
+ font-size:20px;
+ font-weight:bold;
+ direction:ltr;
+ padding:8px;
+ font-variant-numeric:tabular-nums;
+}
+
+.check{
+ display:flex;
+ gap:7px;
+ font-size:13px;
+ margin-top:14px;
+ line-height:1.7;
+}
+
+.check input{
+ accent-color:#39dab5;
+}
+
+@media(max-width:700px){
+ .layout{
+  grid-template-columns:1fr;
+  gap:0;
+ }
+
+ .app{
+  padding:10px;
+ }
+
+ .card{
+  padding:13px;
+  border-radius:17px;
+ }
+
+ header{
+  padding:8px 0 12px;
+ }
+
+ canvas{
+  height:65px;
+ }
+
+ button{
+  font-size:13px;
+ }
+
+ .brand{
+  font-size:19px;
+ }
+}
 </style>
 </head>
+
 <body>
-<h1>🎙️ وائس اسٹوڈیو</h1>
-<div id="status">تیار</div>
+<main class="app">
 
-<button id="rec">● ریکارڈنگ شروع کریں</button>
-<button id="stop" disabled>■ روکیں</button>
-<label class="filebtn">📂 آڈیو فائل کھولیں<input type="file" id="file" accept="audio/*"></label>
+<header>
+ <div>
+  <div class="brand">🎙 VOICEPRO</div>
+  <div class="subtitle">ULTRA PRO MAX</div>
+ </div>
+ <button id="lock">🔒 Locked</button>
+</header>
 
-<div class="card">
-  <label><input type="checkbox" id="browserNS" checked> ریکارڈنگ کے دوران فون کا اپنا شور فلٹر بھی استعمال کریں</label>
+<div class="layout">
+
+<section class="card">
+
+<select id="preset">
+ <option value="ultra">👑 Ultra Pro Max</option>
+ <option value="cinema">🎬 Cinematic</option>
+ <option value="podcast">🎙 Podcast</option>
+ <option value="documentary">📺 Documentary</option>
+ <option value="power">🔥 Powerful</option>
+ <option value="clear">💎 Crystal Clear</option>
+ <option value="natural">🌿 Natural</option>
+</select>
+
+<div class="row">
+ <button id="record">🎤 ریکارڈ</button>
+ <button id="upload">📂 اپلوڈ</button>
 </div>
 
-<div class="card">
-  <label>شور ہٹانے کی طاقت: <span id="sval">85</span>%</label>
-  <input type="range" id="strength" min="50" max="100" value="85">
-  <label>آواز کا انداز</label>
-  <select id="preset">
-    <option value="natural">قدرتی</option>
-    <option value="radio">ریڈیو (بھاری آواز)</option>
-    <option value="bright">صاف اور چمکدار</option>
-  </select>
+<input hidden type="file" accept="audio/*" id="file">
+
+<div id="filename">آڈیو منتخب کریں</div>
+
+<canvas id="wave" width="900" height="150"></canvas>
+
+<div id="timer">00:00</div>
+
+<audio id="player" controls></audio>
+
+<div class="row">
+ <button id="original" class="active">Original</button>
+ <button id="processed" disabled>Enhanced</button>
 </div>
 
-<button id="go" disabled>✨ صاف اور پروفیشنل بنائیں</button>
+<button id="enhance" disabled>
+ ✨ MAGIC ENHANCE
+</button>
 
-<div class="card">اصل آواز<audio id="orig" controls></audio></div>
-<div class="card">پروفیشنل آواز<audio id="done" controls></audio></div>
-<a id="dl" download="voiceover.wav">⬇️ WAV فائل ڈاؤن لوڈ کریں</a>
+<progress id="progress" value="0" max="100"></progress>
+
+<div id="status">آڈیو اپلوڈ کریں یا ریکارڈ کریں۔</div>
+
+<button id="download" disabled>
+ ⬇ WAV ڈاؤن لوڈ کریں
+</button>
+
+</section>
+
+<section class="card">
+
+<h3>🎚 Studio Processing</h3>
+
+<div class="features">
+ <div class="feature">✓ Noise Reduction</div>
+ <div class="feature">✓ Breath Control</div>
+ <div class="feature">✓ Voice Warmth</div>
+ <div class="feature">✓ Clarity EQ</div>
+ <div class="feature">✓ Compression</div>
+ <div class="feature">✓ Peak Control</div>
+</div>
+
+<details>
+ <summary>⚙️ ایڈوانس سیٹنگز</summary>
+
+ <div id="controls"></div>
+
+ <label class="check">
+  <input id="room" type="checkbox">
+  شروع کے 0.5 سیکنڈ میں صرف کمرے کا شور ہے
+ </label>
+
+ <div class="row">
+  <button id="reset">↩ اصل سیٹنگز</button>
+ </div>
+
+</details>
+
+<p class="note">
+ بہتر نتیجے کے لیے ریکارڈنگ شروع کرنے کے بعد
+ ایک سیکنڈ خاموش رہیں۔ اگر ابتدا میں صرف کمرے
+ کا شور ہے تو ایڈوانس سیٹنگز میں متعلقہ آپشن
+ منتخب کریں۔
+</p>
+
+<p class="note">
+ 🔒 لاک کرنے سے سیٹنگز محفوظ رہیں گی۔
+ اصل آڈیو پر کوئی مستقل تبدیلی نہیں ہوگی۔
+</p>
+
+<p class="note">
+ 🔐 آڈیو اسی براؤزر میں پروسیس ہوتی ہے۔
+ اس کو کسی سرور پر اپلوڈ نہیں کیا جاتا۔
+</p>
+
+</section>
+</div>
+</main>
 
 <script>
-const $ = id => document.getElementById(id);
-let ctx, stream, recorder, chunks = [], raw = null, sr = 48000, timer;
+"use strict";
 
-const PRESETS = {
-  natural: {low: 2, mud: -2.5, pres: 2.5, air: 2},
-  radio:   {low: 5, mud: -3,   pres: 3,   air: 2.5},
-  bright:  {low: 0, mud: -3,   pres: 4,   air: 4}
+const $=id=>document.getElementById(id);
+
+const presets={
+ ultra:[72,72,65,3,3.5,55,65],
+ cinema:[60,60,55,4,2,40,55],
+ podcast:[72,65,55,2,2.5,50,60],
+ documentary:[65,65,60,3.5,2.5,45,60],
+ power:[65,65,60,3,4,65,80],
+ clear:[78,70,65,1,3.5,65,55],
+ natural:[40,35,35,0,1,25,35]
 };
 
-function setStatus(t){ $('status').textContent = t; }
-function pause(){ return new Promise(r => setTimeout(r)); }
-function getCtx(){
-  if(!ctx){ const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); }
-  return ctx;
-}
-$('strength').oninput = e => $('sval').textContent = e.target.value;
+const fields=[
+ ["noise","شور میں کمی",0,100,1],
+ ["breath","سانس کی آواز میں کمی",0,100,1],
+ ["gate","خاموش حصوں کی صفائی",0,100,1],
+ ["warm","آواز کی گہرائی",0,5,.5],
+ ["clarity","الفاظ کی وضاحت",0,5,.5],
+ ["deess","تیز س اور ش کا کنٹرول",0,100,1],
+ ["compress","آواز کا توازن",0,100,1]
+];
 
-/* ---------- آڈیو پڑھنا ---------- */
-async function decode(arrayBuf){
-  const c = getCtx();
-  const buf = await new Promise((res, rej) => c.decodeAudioData(arrayBuf, res, rej));
-  const out = new Float32Array(buf.length), nch = buf.numberOfChannels;
-  for(let ch = 0; ch < nch; ch++){
-    const d = buf.getChannelData(ch);
-    for(let i = 0; i < d.length; i++) out[i] += d[i] / nch;
+let locked=true;
+let busy=false;
+let recording=false;
+
+let originalBuffer=null;
+let enhancedBuffer=null;
+
+let originalURL=null;
+let enhancedURL=null;
+
+let recorder=null;
+let stream=null;
+let context=null;
+let timer=null;
+let startTime=0;
+
+const pause=()=>new Promise(r=>setTimeout(r,0));
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+function status(text){
+ $("status").textContent=text;
+}
+
+function progress(value){
+ $("progress").value=value;
+}
+
+function audioContext(){
+ if(!context){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) throw Error("AudioContext دستیاب نہیں۔");
+  context=new AC();
+ }
+ return context;
+}
+
+fields.forEach(([id,label,min,max,step])=>{
+ const box=document.createElement("div");
+
+ box.className="control";
+
+ box.innerHTML=`
+ <label>
+  <span>${label}</span>
+  <span id="${id}Value"></span>
+ </label>
+ <input type="range" id="${id}"
+ min="${min}" max="${max}" step="${step}">
+ `;
+
+ $("controls").appendChild(box);
+
+ $(id).oninput=()=>{
+  showValues();
+  save();
+  markChanged();
+ };
+});
+
+function showValues(){
+ fields.forEach(([id])=>{
+  $(id+"Value").textContent=
+  $(id).value+
+  (["warm","clarity"].includes(id)?" dB":"%");
+ });
+}
+
+function settings(){
+ const s={};
+
+ fields.forEach(([id])=>{
+  s[id]=Number($(id).value);
+ });
+
+ s.room=$("room").checked;
+ return s;
+}
+
+function applyPreset(name){
+ const values=presets[name]||presets.ultra;
+
+ fields.forEach(([id],i)=>{
+  $(id).value=values[i];
+ });
+
+ showValues();
+}
+
+function save(){
+ try{
+  localStorage.setItem("voicepro_v3",JSON.stringify({
+   locked,
+   preset:$("preset").value,
+   values:settings()
+  }));
+ }catch(e){}
+}
+
+function load(){
+ applyPreset("ultra");
+
+ try{
+  const obj=JSON.parse(
+   localStorage.getItem("voicepro_v3")||"null"
+  );
+
+  if(obj){
+   locked=obj.locked!==false;
+
+   if(presets[obj.preset]){
+    $("preset").value=obj.preset;
+   }
+
+   fields.forEach(([id])=>{
+    if(Number.isFinite(obj.values?.[id])){
+     $(id).value=obj.values[id];
+    }
+   });
+
+   $("room").checked=!!obj.values?.room;
   }
-  sr = buf.sampleRate;
-  return out;
+ }catch(e){}
+
+ showValues();
+ update();
 }
 
-function loaded(){
-  $('orig').src = URL.createObjectURL(wavBlob(raw));
-  $('go').disabled = false;
-  setStatus('آواز تیار ہے (' + (raw.length / sr).toFixed(1) + ' سیکنڈ)۔ اب سبز بٹن دبائیں۔');
+function update(){
+ $("lock").textContent=locked?
+ "🔒 Locked":"🔓 Unlocked";
+
+ $("lock").disabled=busy||recording;
+
+ fields.forEach(([id])=>{
+  $(id).disabled=locked||busy||recording;
+ });
+
+ $("room").disabled=locked||busy||recording;
+ $("preset").disabled=locked||busy||recording;
+ $("reset").disabled=locked||busy||recording;
+
+ $("upload").disabled=busy||recording;
+ $("record").disabled=busy;
+
+ $("enhance").disabled=
+ busy||recording||!originalBuffer;
+
+ $("download").disabled=
+ busy||recording||!enhancedURL;
+
+ $("processed").disabled=
+ busy||recording||!enhancedURL;
+
+ $("original").disabled=
+ busy||recording||!originalURL;
 }
 
-/* ---------- ریکارڈنگ ---------- */
-$('rec').onclick = async () => {
-  if(!navigator.mediaDevices || !window.MediaRecorder){
-    setStatus('اس براؤزر میں ریکارڈنگ ممکن نہیں۔ صفحہ HTTPS لنک سے Chrome یا Safari میں کھولیں۔');
+function markChanged(){
+ if(enhancedURL){
+  status("سیٹنگز تبدیل ہوگئیں۔ دوبارہ Enhance کریں۔");
+ }
+}
+
+$("lock").onclick=()=>{
+ locked=!locked;
+ update();
+ save();
+
+ status(locked?
+ "🔒 سیٹنگز لاک ہوگئیں۔":
+ "🔓 اب سیٹنگز تبدیل کرسکتے ہیں۔");
+};
+
+$("preset").onchange=()=>{
+ applyPreset($("preset").value);
+ save();
+ markChanged();
+};
+
+$("room").onchange=()=>{
+ save();
+ markChanged();
+};
+
+$("reset").onclick=()=>{
+ $("preset").value="ultra";
+ $("room").checked=false;
+ applyPreset("ultra");
+ save();
+ markChanged();
+};
+
+function formatTime(seconds){
+ return String(Math.floor(seconds/60)).padStart(2,"0")
+ +":"+
+ String(Math.floor(seconds%60)).padStart(2,"0");
+}
+
+function drawWave(data){
+ const c=$("wave");
+ const g=c.getContext("2d");
+
+ const w=c.width,h=c.height;
+
+ g.clearRect(0,0,w,h);
+
+ const gradient=g.createLinearGradient(0,0,w,0);
+
+ gradient.addColorStop(0,"#42efbf");
+ gradient.addColorStop(.5,"#40baff");
+ gradient.addColorStop(1,"#a675ff");
+
+ g.fillStyle=gradient;
+
+ const bars=180;
+ const step=Math.max(1,Math.floor(data.length/bars));
+
+ for(let i=0;i<bars;i++){
+  let peak=0;
+
+  for(let j=i*step;
+   j<Math.min(data.length,(i+1)*step);
+   j+=Math.max(1,Math.floor(step/200))){
+
+   peak=Math.max(peak,Math.abs(data[j]));
+  }
+
+  const height=Math.max(3,peak*h*.95);
+
+  g.fillRect(i*w/bars,(h-height)/2,3,height);
+ }
+}
+
+function wavBlob(data,rate){
+ const buffer=new ArrayBuffer(44+data.length*2);
+ const view=new DataView(buffer);
+
+ function text(offset,str){
+  for(let i=0;i<str.length;i++){
+   view.setUint8(offset+i,str.charCodeAt(i));
+  }
+ }
+
+ text(0,"RIFF");
+ view.setUint32(4,36+data.length*2,true);
+ text(8,"WAVE");
+ text(12,"fmt ");
+ view.setUint32(16,16,true);
+ view.setUint16(20,1,true);
+ view.setUint16(22,1,true);
+ view.setUint32(24,rate,true);
+ view.setUint32(28,rate*2,true);
+ view.setUint16(32,2,true);
+ view.setUint16(34,16,true);
+ text(36,"data");
+ view.setUint32(40,data.length*2,true);
+
+ for(let i=0;i<data.length;i++){
+  const x=clamp(data[i],-1,1);
+  view.setInt16(
+   44+i*2,
+   Math.round(x<0?x*32768:x*32767),
+   true
+  );
+ }
+
+ return new Blob([buffer],{type:"audio/wav"});
+}
+
+function switchAudio(enhanced){
+ const player=$("player");
+ const url=enhanced?enhancedURL:originalURL;
+
+ if(!url)return;
+
+ const time=player.currentTime||0;
+ const playing=!player.paused;
+
+ player.pause();
+ player.src=url;
+
+ player.onloadedmetadata=()=>{
+  player.currentTime=Math.min(
+   time,Number.isFinite(player.duration)?
+   player.duration:time
+  );
+
+  if(playing)player.play().catch(()=>{});
+ };
+
+ $("original").classList.toggle("active",!enhanced);
+ $("processed").classList.toggle("active",enhanced);
+
+ const audio=enhanced?enhancedBuffer:originalBuffer;
+
+ if(audio)drawWave(audio.getChannelData(0));
+}
+
+$("original").onclick=()=>switchAudio(false);
+$("processed").onclick=()=>switchAudio(true);
+
+async function loadAudio(blob,name){
+ busy=true;
+ update();
+ progress(0);
+
+ try{
+  status("آڈیو پڑھ رہے ہیں…");
+
+  $("player").pause();
+
+  const ac=audioContext();
+
+  const decoded=await ac.decodeAudioData(
+   await blob.arrayBuffer()
+  );
+
+  if(decoded.duration<.1){
+   throw Error("آڈیو بہت مختصر ہے۔");
+  }
+
+  const mono=ac.createBuffer(
+   1,decoded.length,decoded.sampleRate
+  );
+
+  const target=mono.getChannelData(0);
+
+  for(let c=0;c<decoded.numberOfChannels;c++){
+   const channel=decoded.getChannelData(c);
+
+   for(let i=0;i<target.length;i++){
+    target[i]+=channel[i]/decoded.numberOfChannels;
+   }
+  }
+
+  if(originalURL)URL.revokeObjectURL(originalURL);
+  if(enhancedURL)URL.revokeObjectURL(enhancedURL);
+
+  originalBuffer=mono;
+  enhancedBuffer=null;
+  enhancedURL=null;
+
+  originalURL=URL.createObjectURL(
+   wavBlob(target,mono.sampleRate)
+  );
+
+  $("filename").textContent=name;
+
+  $("timer").textContent=formatTime(mono.duration);
+
+  $("player").src=originalURL;
+
+  $("original").classList.add("active");
+  $("processed").classList.remove("active");
+
+  drawWave(target);
+
+  status("✅ آڈیو تیار ہے۔ Magic Enhance دبائیں۔");
+
+ }catch(e){
+  status("آڈیو نہیں کھلی: "+e.message);
+
+ }finally{
+  busy=false;
+  update();
+ }
+}
+
+$("upload").onclick=()=>$("file").click();
+
+$("file").onchange=async e=>{
+ const file=e.target.files[0];
+
+ if(file)await loadAudio(file,file.name);
+
+ e.target.value="";
+};
+
+$("record").onclick=async()=>{
+ if(recording){
+  if(recorder?.state==="recording"){
+   busy=true;
+   update();
+   recorder.stop();
+  }
+  return;
+ }
+
+ busy=true;
+ update();
+
+ try{
+  if(!window.isSecureContext||
+    !navigator.mediaDevices?.getUserMedia){
+   throw Error(
+    "اس ماحول میں مائیک دستیاب نہیں۔ آڈیو اپلوڈ کریں یا HTTPS استعمال کریں۔"
+   );
+  }
+
+  if(!window.MediaRecorder){
+   throw Error("یہ براؤزر ریکارڈنگ سپورٹ نہیں کرتا۔");
+  }
+
+  $("player").pause();
+
+  status("مائیک کی اجازت کا انتظار…");
+
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:{
+    channelCount:{ideal:1},
+    echoCancellation:{ideal:false},
+    noiseSuppression:{ideal:true},
+    autoGainControl:{ideal:false}
+   }
+  });
+
+  const chunks=[];
+
+  recorder=new MediaRecorder(stream);
+
+  recorder.ondataavailable=e=>{
+   if(e.data.size)chunks.push(e.data);
+  };
+
+  recorder.onstop=async()=>{
+   clearInterval(timer);
+
+   stream.getTracks().forEach(t=>t.stop());
+
+   recording=false;
+   $("record").textContent="🎤 ریکارڈ";
+
+   if(!chunks.length){
+    busy=false;
+    update();
+    status("ریکارڈنگ خالی ہے۔");
     return;
-  }
-  try{
-    stream = await navigator.mediaDevices.getUserMedia({audio: {
-      channelCount: 1, echoCancellation: false, autoGainControl: false,
-      noiseSuppression: $('browserNS').checked
-    }});
-  }catch(e){ setStatus('مائیک کی اجازت نہیں ملی۔ براؤزر کی سیٹنگ میں مائیک کی اجازت دیں۔'); return; }
-  getCtx();
-  chunks = [];
-  recorder = new MediaRecorder(stream, {audioBitsPerSecond: 256000});
-  recorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
-  recorder.onstop = async () => {
-    clearInterval(timer);
-    stream.getTracks().forEach(t => t.stop());
-    $('rec').disabled = false; $('stop').disabled = true;
-    setStatus('ریکارڈنگ لوڈ ہو رہی ہے...');
-    try{
-      const blob = new Blob(chunks, {type: recorder.mimeType});
-      raw = await decode(await blob.arrayBuffer());
-      loaded();
-    }catch(e){ setStatus('ریکارڈنگ نہیں پڑھی جا سکی: ' + e); }
+   }
+
+   const blob=new Blob(chunks,{
+    type:recorder.mimeType||chunks[0].type
+   });
+
+   await loadAudio(blob,"Voice Recording");
   };
+
+  recorder.onerror=()=>{
+   clearInterval(timer);
+   stream?.getTracks().forEach(t=>t.stop());
+
+   recording=false;
+   busy=false;
+
+   $("record").textContent="🎤 ریکارڈ";
+
+   status("ریکارڈنگ میں مسئلہ پیش آیا۔");
+   update();
+  };
+
   recorder.start();
-  const t0 = Date.now();
-  timer = setInterval(() => setStatus('🔴 ریکارڈنگ جاری: ' + Math.floor((Date.now() - t0) / 1000) + ' سیکنڈ'), 500);
-  $('rec').disabled = true; $('stop').disabled = false;
+
+  recording=true;
+  startTime=Date.now();
+
+  $("record").textContent="⏹ روکیں";
+
+  status("🔴 ریکارڈنگ جاری ہے۔");
+
+  timer=setInterval(()=>{
+   $("timer").textContent=
+   formatTime((Date.now()-startTime)/1000);
+  },250);
+
+ }catch(e){
+  stream?.getTracks().forEach(t=>t.stop());
+
+  status(
+   e.name==="NotAllowedError"?
+   "مائیکروفون کی اجازت نہیں ملی۔ آڈیو اپلوڈ کا آپشن استعمال کرسکتے ہیں۔":
+   e.message
+  );
+
+ }finally{
+  busy=false;
+  update();
+ }
 };
-$('stop').onclick = () => { if(recorder && recorder.state !== 'inactive') recorder.stop(); };
 
-$('file').onchange = async e => {
-  const f = e.target.files[0]; if(!f) return;
-  setStatus('فائل لوڈ ہو رہی ہے...');
-  try{ raw = await decode(await f.arrayBuffer()); loaded(); }
-  catch(err){ setStatus('یہ فائل نہیں پڑھی جا سکی۔'); }
+/* Radix-2 FFT */
+
+function fft(re,im,inverse=false){
+ const n=re.length;
+
+ for(let i=1,j=0;i<n;i++){
+  let bit=n>>1;
+
+  for(;j&bit;bit>>=1)j^=bit;
+
+  j^=bit;
+
+  if(i<j){
+   let t=re[i];
+   re[i]=re[j];
+   re[j]=t;
+
+   t=im[i];
+   im[i]=im[j];
+   im[j]=t;
+  }
+ }
+
+ for(let len=2;len<=n;len<<=1){
+  const angle=(inverse?2:-2)*Math.PI/len;
+  const wr0=Math.cos(angle);
+  const wi0=Math.sin(angle);
+
+  for(let i=0;i<n;i+=len){
+   let wr=1,wi=0;
+
+   for(let j=0;j<len/2;j++){
+    const a=i+j,b=a+len/2;
+
+    const vr=re[b]*wr-im[b]*wi;
+    const vi=re[b]*wi+im[b]*wr;
+
+    re[b]=re[a]-vr;
+    im[b]=im[a]-vi;
+
+    re[a]+=vr;
+    im[a]+=vi;
+
+    const next=wr*wr0-wi*wi0;
+    wi=wr*wi0+wi*wr0;
+    wr=next;
+   }
+  }
+ }
+
+ if(inverse){
+  for(let i=0;i<n;i++){
+   re[i]/=n;
+   im[i]/=n;
+  }
+ }
+}
+
+function percentile(values,p){
+ const s=Array.from(values).sort((a,b)=>a-b);
+ return s[Math.floor((s.length-1)*p)]||0;
+}
+
+/* Spectral noise reduction and breath attenuation */
+
+async function spectralClean(x,rate,s){
+ const N=1024;
+ const H=256;
+ const bins=N/2+1;
+
+ const win=new Float32Array(N);
+
+ for(let i=0;i<N;i++){
+  win[i]=Math.sqrt(
+   .5-.5*Math.cos(2*Math.PI*i/N)
+  );
+ }
+
+ const re=new Float64Array(N);
+ const im=new Float64Array(N);
+
+ const output=new Float32Array(x.length);
+ const norm=new Float32Array(x.length);
+
+ const profile=new Float64Array(bins);
+ const previous=new Float64Array(bins);
+ previous.fill(1);
+
+ const rmsFrames=[];
+ const positions=[];
+
+ for(let p=0;p<x.length;p+=H){
+  let sum=0;
+  const end=Math.min(x.length,p+N);
+
+  for(let i=p;i<end;i++)sum+=x[i]*x[i];
+
+  rmsFrames.push(Math.sqrt(sum/(end-p)));
+  positions.push(p);
+ }
+
+ const quiet=percentile(rmsFrames,.12);
+ const voice=Math.max(.00001,percentile(rmsFrames,.85));
+
+ const floor=Math.min(quiet,voice*.17);
+
+ let candidates=positions.filter((p,i)=>
+  s.room?
+  p+N<=rate*.5:
+  rmsFrames[i]<=quiet&&p+N<=x.length
+ );
+
+ if(!candidates.length)candidates=[0];
+
+ const stride=Math.max(1,Math.ceil(candidates.length/120));
+ let used=0;
+
+ function frame(p){
+  for(let j=0;j<N;j++){
+   re[j]=(x[p+j]||0)*win[j];
+   im[j]=0;
+  }
+  fft(re,im);
+ }
+
+ for(let i=0;i<candidates.length;i+=stride){
+  frame(candidates[i]);
+
+  for(let k=0;k<bins;k++){
+   profile[k]+=re[k]*re[k]+im[k]*im[k];
+  }
+
+  used++;
+ }
+
+ for(let k=0;k<bins;k++){
+  profile[k]/=Math.max(1,used);
+ }
+
+ const strength=s.noise/100;
+ const gateAmount=s.gate/100;
+ const breathAmount=s.breath/100;
+
+ const gateThreshold=Math.max(
+  floor*1.8,voice*.018
+ );
+
+ let envelope=1;
+
+ for(let p=-N+H;p<x.length;p+=H){
+  frame(p);
+
+  let total=0;
+  let highs=0;
+  let logEnergy=0;
+  let count=0;
+  let energy=0;
+
+  for(let j=0;j<N;j++){
+   const v=x[p+j]||0;
+   energy+=v*v;
+  }
+
+  const rms=Math.sqrt(energy/N);
+
+  for(let k=1;k<bins;k++){
+   const hz=k*rate/N;
+   const power=re[k]*re[k]+im[k]*im[k];
+
+   if(hz>=180&&hz<=9000){
+    total+=power;
+    logEnergy+=Math.log(power+1e-12);
+    count++;
+
+    if(hz>=2300)highs+=power;
+   }
+  }
+
+  const highRatio=highs/(total+1e-12);
+
+  const flatness=Math.exp(
+   logEnergy/Math.max(1,count)
+  )/(total/Math.max(1,count)+1e-12);
+
+  const lowLevel=clamp(
+   (voice*.42-rms)/(voice*.32+1e-10),0,1
+  );
+
+  const diffuse=clamp((flatness-.07)/.27,0,1);
+  const airy=clamp((highRatio-.16)/.5,0,1);
+
+  const breathScore=
+   lowLevel*Math.sqrt(diffuse*airy);
+
+  const breathGain=
+   1-breathAmount*.88*breathScore;
+
+  const open=clamp(
+   rms/(gateThreshold+1e-10),0,1
+  );
+
+  const gateGain=
+   1-gateAmount*.88*(1-open*open);
+
+  const target=breathGain*gateGain;
+
+  const speed=target>envelope?.65:.13;
+
+  envelope+=speed*(target-envelope);
+
+  for(let k=0;k<bins;k++){
+   const power=re[k]*re[k]+im[k]*im[k];
+
+   const estimate=
+    profile[k]*strength*(s.room?1.2:.85);
+
+   const floorGain=1-strength*.87;
+
+   let gain=Math.sqrt(
+    Math.max(floorGain*floorGain,
+    1-estimate/(power+1e-12))
+   );
+
+   gain=.68*previous[k]+.32*gain;
+   previous[k]=gain;
+
+   gain*=envelope;
+
+   re[k]*=gain;
+   im[k]*=gain;
+
+   if(k>0&&k<N/2){
+    re[N-k]*=gain;
+    im[N-k]*=gain;
+   }
+  }
+
+  fft(re,im,true);
+
+  for(let j=0;j<N;j++){
+   const index=p+j;
+
+   if(index<0||index>=x.length)continue;
+
+   output[index]+=re[j]*win[j];
+   norm[index]+=win[j]*win[j];
+  }
+
+  if(p>=0&&p%(H*150)===0){
+   progress(8+Math.floor(57*p/x.length));
+   await pause();
+  }
+ }
+
+ for(let i=0;i<output.length;i++){
+  output[i]/=Math.max(norm[i],1e-7);
+ }
+
+ return output;
+}
+
+/* Dynamic high-frequency reduction */
+
+function deEss(data,rate,amount){
+ const alpha=Math.exp(
+  -2*Math.PI*4500/rate
+ );
+
+ const levelCoeff=Math.exp(-1/(rate*.008));
+
+ let low=0;
+ let hf=0;
+ let full=0;
+ let gain=1;
+
+ for(let i=0;i<data.length;i++){
+  const x=data[i];
+
+  low=alpha*low+(1-alpha)*x;
+
+  const high=x-low;
+
+  hf=levelCoeff*hf+(1-levelCoeff)*high*high;
+  full=levelCoeff*full+(1-levelCoeff)*x*x;
+
+  const ratio=hf/(full+1e-9);
+
+  const reduction=
+   clamp((ratio-.18)/.47,0,1)*
+   amount/100*.72;
+
+  const target=1-reduction;
+
+  gain+=(target-gain)*
+   (target<gain?.012:.0015);
+
+  data[i]=low+high*gain;
+ }
+}
+
+/* Offline studio EQ and compression */
+
+async function studioChain(data,rate,s){
+ const Offline=window.OfflineAudioContext||
+ window.webkitOfflineAudioContext;
+
+ if(!Offline){
+  throw Error("Offline Audio Processing دستیاب نہیں۔");
+ }
+
+ const ac=new Offline(1,data.length,rate);
+
+ const buffer=ac.createBuffer(1,data.length,rate);
+
+ buffer.copyToChannel(data,0);
+
+ const src=ac.createBufferSource();
+ src.buffer=buffer;
+
+ function filter(type,hz,gain,q){
+  const node=ac.createBiquadFilter();
+
+  node.type=type;
+  node.frequency.value=Math.min(hz,rate*.45);
+  node.gain.value=gain;
+  node.Q.value=q;
+
+  return node;
+ }
+
+ const hp=filter("highpass",75,0,.707);
+
+ const warmth=filter(
+  "peaking",155,s.warm,.85
+ );
+
+ const mud=filter(
+  "peaking",330,-1.8,1.1
+ );
+
+ const presence=filter(
+  "peaking",3100,s.clarity,.9
+ );
+
+ const air=filter(
+  "highshelf",9000,s.clarity*.33,.7
+ );
+
+ const comp=ac.createDynamicsCompressor();
+
+ comp.threshold.value=-15-s.compress*.12;
+ comp.knee.value=12;
+ comp.ratio.value=1+s.compress*.038;
+ comp.attack.value=.009;
+ comp.release.value=.15;
+
+ src.connect(hp);
+ hp.connect(warmth);
+ warmth.connect(mud);
+ mud.connect(presence);
+ presence.connect(air);
+ air.connect(comp);
+ comp.connect(ac.destination);
+
+ src.start();
+
+ const rendered=await ac.startRendering();
+
+ return new Float32Array(
+  rendered.getChannelData(0)
+ );
+}
+
+/* Peak-safe normalization */
+
+function master(data){
+ let peak=0;
+ let sum=0;
+
+ for(let i=0;i<data.length;i++){
+  peak=Math.max(peak,Math.abs(data[i]));
+  sum+=data[i]*data[i];
+ }
+
+ if(peak<.00001){
+  throw Error("آڈیو میں قابلِ استعمال آواز نہیں ملی۔");
+ }
+
+ const rms=Math.sqrt(sum/data.length);
+
+ const gain=Math.min(
+  .8913/peak,
+  .15/(rms+1e-10),
+  8
+ );
+
+ for(let i=0;i<data.length;i++){
+  data[i]=clamp(data[i]*gain,-.8913,.8913);
+ }
+
+ return data;
+}
+
+$("enhance").onclick=async()=>{
+ if(!originalBuffer||busy||recording)return;
+
+ busy=true;
+ update();
+
+ $("player").pause();
+
+ try{
+  const s=settings();
+  const rate=originalBuffer.sampleRate;
+
+  progress(4);
+  status("🔍 آواز اور شور کا تجزیہ…");
+
+  await pause();
+
+  const x=new Float32Array(
+   originalBuffer.getChannelData(0)
+  );
+
+  status("🎧 شور اور سانس کی آواز کم ہورہی ہے…");
+
+  let clean=await spectralClean(x,rate,s);
+
+  progress(68);
+  status("💎 آواز کی صفائی اور De-Esser…");
+
+  await pause();
+
+  deEss(clean,rate,s.deess);
+
+  progress(75);
+  status("🎙 اسٹوڈیو EQ اور کمپریشن…");
+
+  await pause();
+
+  let result=await studioChain(clean,rate,s);
+
+  progress(90);
+  status("✨ فائنل ماسٹرنگ…");
+
+  await pause();
+
+  result=master(result);
+
+  const ac=audioContext();
+
+  const nextBuffer=ac.createBuffer(
+   1,result.length,rate
+  );
+
+  nextBuffer.copyToChannel(result,0);
+
+  const nextURL=URL.createObjectURL(
+   wavBlob(result,rate)
+  );
+
+  if(enhancedURL)URL.revokeObjectURL(enhancedURL);
+
+  enhancedBuffer=nextBuffer;
+  enhancedURL=nextURL;
+
+  switchAudio(true);
+
+  progress(100);
+
+  status("✅ تیار ہے! Original اور Enhanced کا موازنہ کریں۔");
+
+ }catch(e){
+  status("پروسیسنگ مکمل نہیں ہوئی: "+e.message);
+  progress(0);
+
+ }finally{
+  busy=false;
+  update();
+ }
 };
 
-/* ---------- FFT ---------- */
-function makeFFT(n){
-  const rev = new Uint32Array(n), cos = new Float64Array(n / 2), sin = new Float64Array(n / 2);
-  const bits = Math.log2(n);
-  for(let i = 0; i < n; i++){
-    let r = 0;
-    for(let b = 0; b < bits; b++) r |= ((i >> b) & 1) << (bits - 1 - b);
-    rev[i] = r;
-  }
-  for(let i = 0; i < n / 2; i++){ cos[i] = Math.cos(2 * Math.PI * i / n); sin[i] = Math.sin(2 * Math.PI * i / n); }
-  return function(re, im, inverse){
-    for(let i = 0; i < n; i++){
-      const j = rev[i];
-      if(j > i){ let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
-    }
-    for(let size = 2; size <= n; size <<= 1){
-      const half = size >> 1, step = n / size;
-      for(let s = 0; s < n; s += size){
-        for(let k = 0; k < half; k++){
-          const wr = cos[k * step], wi = (inverse ? 1 : -1) * sin[k * step];
-          const a = s + k, b = a + half;
-          const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
-          re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
-        }
-      }
-    }
-    if(inverse) for(let i = 0; i < n; i++){ re[i] /= n; im[i] /= n; }
-  };
-}
+$("download").onclick=()=>{
+ if(!enhancedURL)return;
 
-/* ---------- شور ہٹانا ---------- */
-async function denoise(x, strength){
-  const N = 1024, H = 256, half = N / 2 + 1, fft = makeFFT(N);
-  const frames = Math.floor((x.length - N) / H) + 1;
-  if(frames < 20) return x;
-  const win = new Float64Array(N);
-  for(let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
-  const re = new Float64Array(N), im = new Float64Array(N);
+ const a=document.createElement("a");
 
-  // سب سے خاموش 10 فیصد حصوں سے شور کا نمونہ
-  const en = new Float64Array(frames);
-  for(let f = 0; f < frames; f++){
-    let s = 0; const o = f * H;
-    for(let i = 0; i < N; i++) s += x[o + i] * x[o + i];
-    en[f] = s;
-  }
-  const thr = Float64Array.from(en).sort()[Math.floor(frames * 0.1)];
-  const noise = new Float64Array(half); let cnt = 0;
-  for(let f = 0; f < frames; f++){
-    if(en[f] > thr) continue;
-    const o = f * H;
-    for(let i = 0; i < N; i++){ re[i] = x[o + i] * win[i]; im[i] = 0; }
-    fft(re, im, false);
-    for(let k = 0; k < half; k++) noise[k] += re[k] * re[k] + im[k] * im[k];
-    cnt++;
-  }
-  for(let k = 0; k < half; k++) noise[k] /= cnt;
+ a.href=enhancedURL;
+ a.download="VoicePro-Ultra-"+Date.now()+".wav";
 
-  const beta = 1 + 4 * strength, floor = Math.max(0.03, 1 - strength);
-  const out = new Float32Array(x.length), prev = new Float64Array(half).fill(1);
-  for(let f = 0; f < frames; f++){
-    const o = f * H;
-    for(let i = 0; i < N; i++){ re[i] = x[o + i] * win[i]; im[i] = 0; }
-    fft(re, im, false);
-    for(let k = 0; k < half; k++){
-      const p = re[k] * re[k] + im[k] * im[k];
-      let g = p > 0 ? Math.max(floor, 1 - beta * noise[k] / p) : floor;
-      g = Math.max(g, prev[k] * 0.6); prev[k] = g;
-      re[k] *= g; im[k] *= g;
-      if(k > 0 && k < N / 2){ re[N - k] *= g; im[N - k] *= g; }
-    }
-    fft(re, im, true);
-    for(let i = 0; i < N; i++) out[o + i] += re[i] * win[i] / 1.5;
-    if(f % 2000 === 0){
-      setStatus('شور ہٹایا جا رہا ہے... ' + Math.round(100 * f / frames) + '%');
-      await pause();
-    }
-  }
-  return out;
-}
-
-/* ---------- لاؤڈنیس اور لمیٹر ---------- */
-function activeRms(x){
-  const B = Math.round(sr * 0.4), vals = [];
-  for(let o = 0; o + B <= x.length; o += B){
-    let s = 0;
-    for(let i = 0; i < B; i++) s += x[o + i] * x[o + i];
-    vals.push(s / B);
-  }
-  if(!vals.length) return 0;
-  const max = vals.reduce((a, b) => Math.max(a, b), 0);
-  const act = vals.filter(v => v > max * 0.01);
-  return Math.sqrt(act.reduce((a, b) => a + b, 0) / act.length);
-}
-function normalizeTo(x, db){
-  const r = activeRms(x); if(!(r > 0)) return;
-  const g = Math.min(30, Math.pow(10, db / 20) / r);
-  for(let i = 0; i < x.length; i++) x[i] *= g;
-}
-function limit(x, ceil){
-  const n = x.length, g = new Float32Array(n);
-  const aAtt = 1 - Math.exp(-1 / (sr * 0.002)), aRel = 1 - Math.exp(-1 / (sr * 0.1));
-  let next = 1;
-  for(let i = n - 1; i >= 0; i--){
-    const a = Math.abs(x[i]), d = a > ceil ? ceil / a : 1;
-    next = Math.min(d, next + (1 - next) * aAtt); g[i] = next;
-  }
-  let prev = 1;
-  for(let i = 0; i < n; i++){
-    prev = Math.min(g[i], prev + (1 - prev) * aRel); x[i] *= prev;
-  }
-}
-
-/* ---------- EQ اور کمپریسر ---------- */
-async function chain(x, P){
-  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-  const oc = new OAC(1, x.length, sr);
-  const buf = oc.createBuffer(1, x.length, sr); buf.getChannelData(0).set(x);
-  const src = oc.createBufferSource(); src.buffer = buf;
-  const mk = (type, f, gain, q) => {
-    const b = oc.createBiquadFilter(); b.type = type; b.frequency.value = f;
-    if(gain !== undefined) b.gain.value = gain;
-    if(q) b.Q.value = q;
-    return b;
-  };
-  const comp = oc.createDynamicsCompressor();
-  comp.threshold.value = -24; comp.knee.value = 10; comp.ratio.value = 3;
-  comp.attack.value = 0.005; comp.release.value = 0.12;
-  const nodes = [mk('highpass', 80), mk('lowshelf', 150, P.low), mk('peaking', 350, P.mud, 1),
-                 mk('peaking', 4000, P.pres, 1), mk('highshelf', 9000, P.air), comp];
-  let n = src;
-  for(const m of nodes){ n.connect(m); n = m; }
-  n.connect(oc.destination);
-  src.start();
-  const r = await oc.startRendering();
-  return r.getChannelData(0).slice();
-}
-
-/* ---------- WAV ---------- */
-function wavBlob(x){
-  const n = x.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
-  const w = (o, s) => { for(let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
-  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true);
-  v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
-  for(let i = 0; i < n; i++){
-    const s = Math.max(-1, Math.min(1, x[i]));
-    v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true);
-  }
-  return new Blob([b], {type: 'audio/wav'});
-}
-
-/* ---------- مکمل پروسیسنگ ---------- */
-$('go').onclick = async () => {
-  if(!raw) return;
-  $('go').disabled = true;
-  try{
-    setStatus('شور ہٹایا جا رہا ہے...'); await pause();
-    let x = await denoise(raw, $('strength').value / 100);
-    setStatus('آواز پروفیشنل بنائی جا رہی ہے...'); await pause();
-    x = Float32Array.from(x);
-    normalizeTo(x, -23);
-    x = await chain(x, PRESETS[$('preset').value]);
-    normalizeTo(x, -19);
-    limit(x, 0.89);
-    const url = URL.createObjectURL(wavBlob(x));
-    $('done').src = url;
-    $('dl').href = url; $('dl').style.display = 'block';
-    setStatus('✔ مکمل! نیچے سن لیں اور ڈاؤن لوڈ کریں۔');
-  }catch(e){ setStatus('مسئلہ آ گیا: ' + e); }
-  $('go').disabled = false;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
 };
+
+window.addEventListener("pagehide",()=>{
+ stream?.getTracks().forEach(t=>t.stop());
+});
+
+load();
+drawWave(new Float32Array(1000));
+
 </script>
 </body>
 </html>
