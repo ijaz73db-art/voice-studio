@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وائس اسٹوڈیو</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#12141a;color:#eee;margin:0 auto;padding:16px;max-width:520px;line-height:1.9}
+  h1{font-size:22px;text-align:center;margin:8px 0 4px}
+  #status{text-align:center;background:#1e222c;border-radius:10px;padding:10px;margin:10px 0;min-height:28px}
+  button,.filebtn{display:block;width:100%;box-sizing:border-box;padding:14px;margin:8px 0;border:0;border-radius:10px;font-size:17px;color:#fff;background:#34495e;text-align:center;font-family:inherit}
+  #rec{background:#c0392b} #go{background:#27ae60}
+  button:disabled{opacity:.4}
+  .card{background:#1e222c;border-radius:10px;padding:12px;margin:10px 0}
+  select,input[type=range]{width:100%;font-size:16px;font-family:inherit}
+  select{padding:8px;border-radius:8px}
+  audio{width:100%;margin-top:6px}
+  a#dl{display:none;background:#2980b9;color:#fff;text-decoration:none;padding:14px;border-radius:10px;text-align:center;margin:8px 0}
+  input[type=file]{display:none}
+</style>
+</head>
+<body>
+<h1>🎙️ وائس اسٹوڈیو</h1>
+<div id="status">تیار</div>
+
+<button id="rec">● ریکارڈنگ شروع کریں</button>
+<button id="stop" disabled>■ روکیں</button>
+<label class="filebtn">📂 آڈیو فائل کھولیں<input type="file" id="file" accept="audio/*"></label>
+
+<div class="card">
+  <label><input type="checkbox" id="browserNS" checked> ریکارڈنگ کے دوران فون کا اپنا شور فلٹر بھی استعمال کریں</label>
+</div>
+
+<div class="card">
+  <label>شور ہٹانے کی طاقت: <span id="sval">85</span>%</label>
+  <input type="range" id="strength" min="50" max="100" value="85">
+  <label>آواز کا انداز</label>
+  <select id="preset">
+    <option value="natural">قدرتی</option>
+    <option value="radio">ریڈیو (بھاری آواز)</option>
+    <option value="bright">صاف اور چمکدار</option>
+  </select>
+</div>
+
+<button id="go" disabled>✨ صاف اور پروفیشنل بنائیں</button>
+
+<div class="card">اصل آواز<audio id="orig" controls></audio></div>
+<div class="card">پروفیشنل آواز<audio id="done" controls></audio></div>
+<a id="dl" download="voiceover.wav">⬇️ WAV فائل ڈاؤن لوڈ کریں</a>
+
+<script>
+const $ = id => document.getElementById(id);
+let ctx, stream, recorder, chunks = [], raw = null, sr = 48000, timer;
+
+const PRESETS = {
+  natural: {low: 2, mud: -2.5, pres: 2.5, air: 2},
+  radio:   {low: 5, mud: -3,   pres: 3,   air: 2.5},
+  bright:  {low: 0, mud: -3,   pres: 4,   air: 4}
+};
+
+function setStatus(t){ $('status').textContent = t; }
+function pause(){ return new Promise(r => setTimeout(r)); }
+function getCtx(){
+  if(!ctx){ const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); }
+  return ctx;
+}
+$('strength').oninput = e => $('sval').textContent = e.target.value;
+
+/* ---------- آڈیو پڑھنا ---------- */
+async function decode(arrayBuf){
+  const c = getCtx();
+  const buf = await new Promise((res, rej) => c.decodeAudioData(arrayBuf, res, rej));
+  const out = new Float32Array(buf.length), nch = buf.numberOfChannels;
+  for(let ch = 0; ch < nch; ch++){
+    const d = buf.getChannelData(ch);
+    for(let i = 0; i < d.length; i++) out[i] += d[i] / nch;
+  }
+  sr = buf.sampleRate;
+  return out;
+}
+
+function loaded(){
+  $('orig').src = URL.createObjectURL(wavBlob(raw));
+  $('go').disabled = false;
+  setStatus('آواز تیار ہے (' + (raw.length / sr).toFixed(1) + ' سیکنڈ)۔ اب سبز بٹن دبائیں۔');
+}
+
+/* ---------- ریکارڈنگ ---------- */
+$('rec').onclick = async () => {
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    setStatus('اس براؤزر میں ریکارڈنگ ممکن نہیں۔ صفحہ HTTPS لنک سے Chrome یا Safari میں کھولیں۔');
+    return;
+  }
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({audio: {
+      channelCount: 1, echoCancellation: false, autoGainControl: false,
+      noiseSuppression: $('browserNS').checked
+    }});
+  }catch(e){ setStatus('مائیک کی اجازت نہیں ملی۔ براؤزر کی سیٹنگ میں مائیک کی اجازت دیں۔'); return; }
+  getCtx();
+  chunks = [];
+  recorder = new MediaRecorder(stream, {audioBitsPerSecond: 256000});
+  recorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+  recorder.onstop = async () => {
+    clearInterval(timer);
+    stream.getTracks().forEach(t => t.stop());
+    $('rec').disabled = false; $('stop').disabled = true;
+    setStatus('ریکارڈنگ لوڈ ہو رہی ہے...');
+    try{
+      const blob = new Blob(chunks, {type: recorder.mimeType});
+      raw = await decode(await blob.arrayBuffer());
+      loaded();
+    }catch(e){ setStatus('ریکارڈنگ نہیں پڑھی جا سکی: ' + e); }
+  };
+  recorder.start();
+  const t0 = Date.now();
+  timer = setInterval(() => setStatus('🔴 ریکارڈنگ جاری: ' + Math.floor((Date.now() - t0) / 1000) + ' سیکنڈ'), 500);
+  $('rec').disabled = true; $('stop').disabled = false;
+};
+$('stop').onclick = () => { if(recorder && recorder.state !== 'inactive') recorder.stop(); };
+
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  setStatus('فائل لوڈ ہو رہی ہے...');
+  try{ raw = await decode(await f.arrayBuffer()); loaded(); }
+  catch(err){ setStatus('یہ فائل نہیں پڑھی جا سکی۔'); }
+};
+
+/* ---------- FFT ---------- */
+function makeFFT(n){
+  const rev = new Uint32Array(n), cos = new Float64Array(n / 2), sin = new Float64Array(n / 2);
+  const bits = Math.log2(n);
+  for(let i = 0; i < n; i++){
+    let r = 0;
+    for(let b = 0; b < bits; b++) r |= ((i >> b) & 1) << (bits - 1 - b);
+    rev[i] = r;
+  }
+  for(let i = 0; i < n / 2; i++){ cos[i] = Math.cos(2 * Math.PI * i / n); sin[i] = Math.sin(2 * Math.PI * i / n); }
+  return function(re, im, inverse){
+    for(let i = 0; i < n; i++){
+      const j = rev[i];
+      if(j > i){ let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+    }
+    for(let size = 2; size <= n; size <<= 1){
+      const half = size >> 1, step = n / size;
+      for(let s = 0; s < n; s += size){
+        for(let k = 0; k < half; k++){
+          const wr = cos[k * step], wi = (inverse ? 1 : -1) * sin[k * step];
+          const a = s + k, b = a + half;
+          const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
+          re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        }
+      }
+    }
+    if(inverse) for(let i = 0; i < n; i++){ re[i] /= n; im[i] /= n; }
+  };
+}
+
+/* ---------- شور ہٹانا ---------- */
+async function denoise(x, strength){
+  const N = 1024, H = 256, half = N / 2 + 1, fft = makeFFT(N);
+  const frames = Math.floor((x.length - N) / H) + 1;
+  if(frames < 20) return x;
+  const win = new Float64Array(N);
+  for(let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+  const re = new Float64Array(N), im = new Float64Array(N);
+
+  // سب سے خاموش 10 فیصد حصوں سے شور کا نمونہ
+  const en = new Float64Array(frames);
+  for(let f = 0; f < frames; f++){
+    let s = 0; const o = f * H;
+    for(let i = 0; i < N; i++) s += x[o + i] * x[o + i];
+    en[f] = s;
+  }
+  const thr = Float64Array.from(en).sort()[Math.floor(frames * 0.1)];
+  const noise = new Float64Array(half); let cnt = 0;
+  for(let f = 0; f < frames; f++){
+    if(en[f] > thr) continue;
+    const o = f * H;
+    for(let i = 0; i < N; i++){ re[i] = x[o + i] * win[i]; im[i] = 0; }
+    fft(re, im, false);
+    for(let k = 0; k < half; k++) noise[k] += re[k] * re[k] + im[k] * im[k];
+    cnt++;
+  }
+  for(let k = 0; k < half; k++) noise[k] /= cnt;
+
+  const beta = 1 + 4 * strength, floor = Math.max(0.03, 1 - strength);
+  const out = new Float32Array(x.length), prev = new Float64Array(half).fill(1);
+  for(let f = 0; f < frames; f++){
+    const o = f * H;
+    for(let i = 0; i < N; i++){ re[i] = x[o + i] * win[i]; im[i] = 0; }
+    fft(re, im, false);
+    for(let k = 0; k < half; k++){
+      const p = re[k] * re[k] + im[k] * im[k];
+      let g = p > 0 ? Math.max(floor, 1 - beta * noise[k] / p) : floor;
+      g = Math.max(g, prev[k] * 0.6); prev[k] = g;
+      re[k] *= g; im[k] *= g;
+      if(k > 0 && k < N / 2){ re[N - k] *= g; im[N - k] *= g; }
+    }
+    fft(re, im, true);
+    for(let i = 0; i < N; i++) out[o + i] += re[i] * win[i] / 1.5;
+    if(f % 2000 === 0){
+      setStatus('شور ہٹایا جا رہا ہے... ' + Math.round(100 * f / frames) + '%');
+      await pause();
+    }
+  }
+  return out;
+}
+
+/* ---------- لاؤڈنیس اور لمیٹر ---------- */
+function activeRms(x){
+  const B = Math.round(sr * 0.4), vals = [];
+  for(let o = 0; o + B <= x.length; o += B){
+    let s = 0;
+    for(let i = 0; i < B; i++) s += x[o + i] * x[o + i];
+    vals.push(s / B);
+  }
+  if(!vals.length) return 0;
+  const max = vals.reduce((a, b) => Math.max(a, b), 0);
+  const act = vals.filter(v => v > max * 0.01);
+  return Math.sqrt(act.reduce((a, b) => a + b, 0) / act.length);
+}
+function normalizeTo(x, db){
+  const r = activeRms(x); if(!(r > 0)) return;
+  const g = Math.min(30, Math.pow(10, db / 20) / r);
+  for(let i = 0; i < x.length; i++) x[i] *= g;
+}
+function limit(x, ceil){
+  const n = x.length, g = new Float32Array(n);
+  const aAtt = 1 - Math.exp(-1 / (sr * 0.002)), aRel = 1 - Math.exp(-1 / (sr * 0.1));
+  let next = 1;
+  for(let i = n - 1; i >= 0; i--){
+    const a = Math.abs(x[i]), d = a > ceil ? ceil / a : 1;
+    next = Math.min(d, next + (1 - next) * aAtt); g[i] = next;
+  }
+  let prev = 1;
+  for(let i = 0; i < n; i++){
+    prev = Math.min(g[i], prev + (1 - prev) * aRel); x[i] *= prev;
+  }
+}
+
+/* ---------- EQ اور کمپریسر ---------- */
+async function chain(x, P){
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const oc = new OAC(1, x.length, sr);
+  const buf = oc.createBuffer(1, x.length, sr); buf.getChannelData(0).set(x);
+  const src = oc.createBufferSource(); src.buffer = buf;
+  const mk = (type, f, gain, q) => {
+    const b = oc.createBiquadFilter(); b.type = type; b.frequency.value = f;
+    if(gain !== undefined) b.gain.value = gain;
+    if(q) b.Q.value = q;
+    return b;
+  };
+  const comp = oc.createDynamicsCompressor();
+  comp.threshold.value = -24; comp.knee.value = 10; comp.ratio.value = 3;
+  comp.attack.value = 0.005; comp.release.value = 0.12;
+  const nodes = [mk('highpass', 80), mk('lowshelf', 150, P.low), mk('peaking', 350, P.mud, 1),
+                 mk('peaking', 4000, P.pres, 1), mk('highshelf', 9000, P.air), comp];
+  let n = src;
+  for(const m of nodes){ n.connect(m); n = m; }
+  n.connect(oc.destination);
+  src.start();
+  const r = await oc.startRendering();
+  return r.getChannelData(0).slice();
+}
+
+/* ---------- WAV ---------- */
+function wavBlob(x){
+  const n = x.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const w = (o, s) => { for(let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for(let i = 0; i < n; i++){
+    const s = Math.max(-1, Math.min(1, x[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true);
+  }
+  return new Blob([b], {type: 'audio/wav'});
+}
+
+/* ---------- مکمل پروسیسنگ ---------- */
+$('go').onclick = async () => {
+  if(!raw) return;
+  $('go').disabled = true;
+  try{
+    setStatus('شور ہٹایا جا رہا ہے...'); await pause();
+    let x = await denoise(raw, $('strength').value / 100);
+    setStatus('آواز پروفیشنل بنائی جا رہی ہے...'); await pause();
+    x = Float32Array.from(x);
+    normalizeTo(x, -23);
+    x = await chain(x, PRESETS[$('preset').value]);
+    normalizeTo(x, -19);
+    limit(x, 0.89);
+    const url = URL.createObjectURL(wavBlob(x));
+    $('done').src = url;
+    $('dl').href = url; $('dl').style.display = 'block';
+    setStatus('✔ مکمل! نیچے سن لیں اور ڈاؤن لوڈ کریں۔');
+  }catch(e){ setStatus('مسئلہ آ گیا: ' + e); }
+  $('go').disabled = false;
+};
+</script>
+</body>
+</html>
