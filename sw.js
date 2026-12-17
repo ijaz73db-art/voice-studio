@@ -1,4 +1,4 @@
-const CACHE = 'voice-studio-v3-1';
+const CACHE = 'voice-studio-v4-0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
