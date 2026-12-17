@@ -1,1439 +1,928 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1,viewport-fit=cover">
-
-<title>VoicePro Ultra Studio</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Studio 4.0</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-*{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
-}
-
-:root{
- --bg:#070a10;
- --card:#101722;
- --line:#233044;
- --muted:#96a7be;
- --green:#44efc0;
- --purple:#9166ff;
-}
-
-body{
- margin:0;
- color:#f5f7ff;
- background:
- radial-gradient(ellipse at top,#17243b,transparent 55%),
- var(--bg);
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-
-.app{
- max-width:880px;
- margin:auto;
- padding:12px;
-}
-
-header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- padding:10px 0 16px;
-}
-
-.brand{
- font-size:21px;
- font-weight:900;
- letter-spacing:1px;
- direction:ltr;
- color:white;
-}
-
-.subtitle{
- color:var(--green);
- font-size:10px;
- letter-spacing:3px;
- margin-top:5px;
-}
-
-.card{
- border:1px solid var(--line);
- background:#101722ed;
- border-radius:20px;
- padding:15px;
- margin-bottom:12px;
- min-width:0;
-}
-
-.layout{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-button,select{
- border:1px solid #30415b;
- background:#1a2639;
- color:white;
- padding:11px;
- border-radius:12px;
- font-size:14px;
- min-height:43px;
- cursor:pointer;
- touch-action:manipulation;
-}
-
-button:active{
- transform:scale(.98);
-}
-
-button:disabled,select:disabled{
- opacity:.55;
- cursor:not-allowed;
-}
-
-.row{
- display:flex;
- gap:8px;
- margin:10px 0;
-}
-
-.row>*{
- flex:1;
- min-width:0;
-}
-
-select{
- width:100%;
- background:#182338;
- color:#f5d48c;
- font-weight:bold;
- direction:ltr;
-}
-
-#lock{
- color:#fbd482;
- font-size:12px;
-}
-
-#record{
- background:#40212d;
- color:#ff9eaa;
- border-color:#743848;
-}
-
-#upload{
- background:#133933;
- color:#74ffda;
-}
-
-#enhance{
- background:linear-gradient(110deg,#7044fa,#086ed8);
- font-size:17px;
- font-weight:bold;
- border:none;
- width:100%;
- min-height:54px;
- margin:9px 0;
- box-shadow:0 6px 24px #6030ff30;
-}
-
-#download{
- width:100%;
- background:linear-gradient(110deg,#087659,#0c9574);
- border:none;
- font-weight:bold;
- margin-top:10px;
-}
-
-#status{
- font-size:13px;
- color:var(--green);
- line-height:1.8;
- min-height:25px;
- overflow-wrap:anywhere;
-}
-
-#filename{
- font-size:12px;
- color:var(--muted);
- overflow-wrap:anywhere;
- margin-bottom:6px;
-}
-
-canvas{
- width:100%;
- height:78px;
- background:#070d16;
- border-radius:12px;
- display:block;
-}
-
-audio{
- width:100%;
- height:40px;
- margin-top:10px;
- display:block;
-}
-
-.active{
- background:#174a40;
- border-color:#39d7ad;
- color:#74ffdb;
-}
-
-progress{
- width:100%;
- height:7px;
- accent-color:#41ebbf;
-}
-
-details{
- border:1px solid var(--line);
- border-radius:15px;
- padding:12px;
-}
-
-summary{
- cursor:pointer;
- font-size:14px;
- color:#adbfdf;
-}
-
-.control{
- margin-top:14px;
-}
-
-.control label{
- display:flex;
- justify-content:space-between;
- font-size:13px;
- color:#cfdbec;
-}
-
-input[type=range]{
- width:100%;
- height:20px;
- accent-color:#45edbe;
- direction:ltr;
- margin:5px 0 0;
-}
-
-input[type=range]:disabled{
- opacity:.55;
-}
-
-.features{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:7px;
- margin:12px 0;
-}
-
-.feature{
- font-size:12px;
- background:#14232a;
- color:#86e6ce;
- border-radius:9px;
- padding:10px 7px;
-}
-
-.note{
- color:var(--muted);
- font-size:12px;
- line-height:1.9;
-}
-
-h3{
- margin:0 0 10px;
- font-size:15px;
-}
-
-#timer{
- text-align:center;
- font-size:20px;
- font-weight:bold;
- direction:ltr;
- padding:8px;
- font-variant-numeric:tabular-nums;
-}
-
-.check{
- display:flex;
- gap:7px;
- font-size:13px;
- margin-top:14px;
- line-height:1.7;
-}
-
-.check input{
- accent-color:#39dab5;
-}
-
-@media(max-width:700px){
- .layout{
-  grid-template-columns:1fr;
-  gap:0;
- }
-
- .app{
-  padding:10px;
- }
-
- .card{
-  padding:13px;
-  border-radius:17px;
- }
-
- header{
-  padding:8px 0 12px;
- }
-
- canvas{
-  height:65px;
- }
-
- button{
-  font-size:13px;
- }
-
- .brand{
-  font-size:19px;
- }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Nastaliq Urdu","Segoe UI",Tahoma,sans-serif;background:#0b1220;color:#e5e7eb;line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:#111a2e;border-bottom:1px solid #1f2a44}
+h1{font-size:1.25rem;margin:0}h2{font-size:1rem;margin:0 0 10px;color:#93c5fd}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#111a2e;border:1px solid #1f2a44;border-radius:14px;padding:16px;margin-bottom:14px}
+.muted{color:#94a3b8;font-size:.9rem;margin:4px 0}
+button,select{font:inherit;color:#e5e7eb;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:7px 14px;cursor:pointer}
+button:hover{background:#273449}button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:#2563eb;border-color:#2563eb;font-weight:600}
+button.on{background:#0891b2;border-color:#22d3ee}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#drop{border:2px dashed #334155;border-radius:12px;padding:22px;text-align:center}
+#drop.over{border-color:#22d3ee;background:#0f2433}
+#drop .row{justify-content:center}
+.badge{font-size:.8rem;padding:4px 10px;border-radius:999px;background:#334155}
+.badge.ok{background:#065f46}.badge.no{background:#78350f}
+#sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;margin-top:12px}
+#sliders label{display:block;font-size:.9rem}
+#sliders output{float:inline-end;color:#22d3ee;direction:ltr}
+input[type=range]{width:100%;accent-color:#22d3ee}
+details summary{cursor:pointer;margin-top:12px;color:#cbd5e1}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid #1f2a44}
+.item:last-child{border-bottom:0}
+.nm{word-break:break-all}.st{grid-column:1/-1;font-size:.85rem;color:#94a3b8}
+.bt{display:flex;gap:6px}
+.bar{height:8px;background:#1e293b;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#22d3ee;transition:width .2s}
+canvas{width:100%;height:110px;background:#0b1220;border-radius:10px;display:block}
+#wf{height:70px;cursor:pointer;margin-bottom:8px}
+#time{direction:ltr;font-variant-numeric:tabular-nums}
+footer{text-align:center;padding:10px 14px 24px}
 </style>
 </head>
-
 <body>
-<main class="app">
-
 <header>
- <div>
-  <div class="brand">🎙 VOICEPRO</div>
-  <div class="subtitle">ULTRA PRO MAX</div>
- </div>
- <button id="lock">🔒 Locked</button>
+  <div>
+    <h1>🎙️ <span data-i="title"></span></h1>
+    <p class="muted" data-i="sub"></p>
+  </div>
+  <div class="row" style="margin:0">
+    <span id="aiBadge" class="badge"></span>
+    <button id="lang"></button>
+  </div>
 </header>
 
-<div class="layout">
+<main>
+  <section class="card">
+    <div id="drop">
+      <div data-i="drop"></div>
+      <input type="file" id="fi" multiple accept="audio/*,video/*" hidden>
+      <div class="row">
+        <button id="pick" data-i="pick"></button>
+        <button id="rec"></button>
+      </div>
+    </div>
+  </section>
 
-<section class="card">
+  <section class="card">
+    <h2 data-i="mode"></h2>
+    <div id="modes" class="row" style="margin-top:0"></div>
+    <details id="adv">
+      <summary data-i="adv"></summary>
+      <div id="sliders"></div>
+      <div class="row">
+        <label><input type="checkbox" id="lvl" checked> <span data-i="lvl"></span></label>
+      </div>
+      <div class="row">
+        <span data-i="preset"></span>
+        <select id="pre"></select>
+        <button id="preSave" data-i="save"></button>
+        <button id="preDel" data-i="del"></button>
+      </div>
+    </details>
+    <div class="row">
+      <label><input type="checkbox" id="hum" checked> <span data-i="hum"></span></label>
+      <label><input type="checkbox" id="trim"> <span data-i="trim"></span></label>
+    </div>
+    <div class="row">
+      <select id="fmt">
+        <option value="16">WAV 16-bit</option>
+        <option value="24" selected>WAV 24-bit</option>
+        <option value="32">WAV 32-bit float</option>
+        <option value="mp3">MP3 192k</option>
+      </select>
+      <button id="go" class="primary" data-i="go"></button>
+      <button id="dlAll" data-i="dlAll"></button>
+    </div>
+  </section>
 
-<select id="preset">
- <option value="ultra">👑 Ultra Pro Max</option>
- <option value="cinema">🎬 Cinematic</option>
- <option value="podcast">🎙 Podcast</option>
- <option value="documentary">📺 Documentary</option>
- <option value="power">🔥 Powerful</option>
- <option value="clear">💎 Crystal Clear</option>
- <option value="natural">🌿 Natural</option>
-</select>
+  <section class="card">
+    <h2 data-i="files"></h2>
+    <div id="list"></div>
+  </section>
 
-<div class="row">
- <button id="record">🎤 ریکارڈ</button>
- <button id="upload">📂 اپلوڈ</button>
-</div>
-
-<input hidden type="file" accept="audio/*" id="file">
-
-<div id="filename">آڈیو منتخب کریں</div>
-
-<canvas id="wave" width="900" height="150"></canvas>
-
-<div id="timer">00:00</div>
-
-<audio id="player" controls></audio>
-
-<div class="row">
- <button id="original" class="active">Original</button>
- <button id="processed" disabled>Enhanced</button>
-</div>
-
-<button id="enhance" disabled>
- ✨ MAGIC ENHANCE
-</button>
-
-<progress id="progress" value="0" max="100"></progress>
-
-<div id="status">آڈیو اپلوڈ کریں یا ریکارڈ کریں۔</div>
-
-<button id="download" disabled>
- ⬇ WAV ڈاؤن لوڈ کریں
-</button>
-
-</section>
-
-<section class="card">
-
-<h3>🎚 Studio Processing</h3>
-
-<div class="features">
- <div class="feature">✓ Noise Reduction</div>
- <div class="feature">✓ Breath Control</div>
- <div class="feature">✓ Voice Warmth</div>
- <div class="feature">✓ Clarity EQ</div>
- <div class="feature">✓ Compression</div>
- <div class="feature">✓ Peak Control</div>
-</div>
-
-<details>
- <summary>⚙️ ایڈوانس سیٹنگز</summary>
-
- <div id="controls"></div>
-
- <label class="check">
-  <input id="room" type="checkbox">
-  شروع کے 0.5 سیکنڈ میں صرف کمرے کا شور ہے
- </label>
-
- <div class="row">
-  <button id="reset">↩ اصل سیٹنگز</button>
- </div>
-
-</details>
-
-<p class="note">
- بہتر نتیجے کے لیے ریکارڈنگ شروع کرنے کے بعد
- ایک سیکنڈ خاموش رہیں۔ اگر ابتدا میں صرف کمرے
- کا شور ہے تو ایڈوانس سیٹنگز میں متعلقہ آپشن
- منتخب کریں۔
-</p>
-
-<p class="note">
- 🔒 لاک کرنے سے سیٹنگز محفوظ رہیں گی۔
- اصل آڈیو پر کوئی مستقل تبدیلی نہیں ہوگی۔
-</p>
-
-<p class="note">
- 🔐 آڈیو اسی براؤزر میں پروسیس ہوتی ہے۔
- اس کو کسی سرور پر اپلوڈ نہیں کیا جاتا۔
-</p>
-
-</section>
-</div>
+  <section class="card" id="player" hidden>
+    <h2 id="pname"></h2>
+    <canvas id="wf" width="800" height="70"></canvas>
+    <canvas id="cv" width="800" height="110"></canvas>
+    <div class="row">
+      <button id="pp">⏯</button>
+      <button id="ab"></button>
+      <span id="time">0:00 / 0:00</span>
+      <label><input type="checkbox" id="lm" checked> <span data-i="lm"></span></label>
+    </div>
+    <input type="range" id="seek" min="0" max="1000" value="0" dir="ltr">
+    <p class="muted" data-i="keys"></p>
+  </section>
 </main>
 
-<script>
-"use strict";
+<footer><p class="muted">🔒 <span data-i="priv"></span></p></footer>
 
-const $=id=>document.getElementById(id);
-
-const presets={
- ultra:[72,72,65,3,3.5,55,65],
- cinema:[60,60,55,4,2,40,55],
- podcast:[72,65,55,2,2.5,50,60],
- documentary:[65,65,60,3.5,2.5,45,60],
- power:[65,65,60,3,4,65,80],
- clear:[78,70,65,1,3.5,65,55],
- natural:[40,35,35,0,1,25,35]
-};
-
-const fields=[
- ["noise","شور میں کمی",0,100,1],
- ["breath","سانس کی آواز میں کمی",0,100,1],
- ["gate","خاموش حصوں کی صفائی",0,100,1],
- ["warm","آواز کی گہرائی",0,5,.5],
- ["clarity","الفاظ کی وضاحت",0,5,.5],
- ["deess","تیز س اور ش کا کنٹرول",0,100,1],
- ["compress","آواز کا توازن",0,100,1]
+<!-- ================= ENGINE (Web Worker: AI + DSP) ================= -->
+<script id="wk" type="text/plain">
+const SR=48000;let rn=null;
+const AI_URLS=[
+ 'https://cdn.jsdelivr.net/npm/@shiguredo/rnnoise-wasm@2022.2.0/+esm',
+ 'https://cdn.jsdelivr.net/npm/@shiguredo/rnnoise-wasm/+esm'
 ];
-
-let locked=true;
-let busy=false;
-let recording=false;
-
-let originalBuffer=null;
-let enhancedBuffer=null;
-
-let originalURL=null;
-let enhancedURL=null;
-
-let recorder=null;
-let stream=null;
-let context=null;
-let timer=null;
-let startTime=0;
-
-const pause=()=>new Promise(r=>setTimeout(r,0));
-
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-
-function status(text){
- $("status").textContent=text;
+async function loadAI(){
+  for(const u of AI_URLS){
+    try{
+      const m=await import(u);
+      const R=m.Rnnoise||(m.default&&m.default.Rnnoise);
+      if(!R)continue;
+      rn=await R.load();
+      if(rn&&rn.createDenoiseState)return true;
+    }catch(e){}
+  }
+  rn=null;return false;
 }
-
-function progress(value){
- $("progress").value=value;
+function biquad(type,f,q,gain){
+  const w=2*Math.PI*f/SR,c=Math.cos(w),s=Math.sin(w),A=Math.pow(10,gain/40),al=s/(2*q),k=2*Math.sqrt(A)*al;
+  let b0,b1,b2,a0,a1,a2;
+  if(type==='hp'){b0=(1+c)/2;b1=-(1+c);b2=(1+c)/2;a0=1+al;a1=-2*c;a2=1-al;}
+  else if(type==='nt'){b0=1;b1=-2*c;b2=1;a0=1+al;a1=-2*c;a2=1-al;}
+  else if(type==='pk'){b0=1+al*A;b1=-2*c;b2=1-al*A;a0=1+al/A;a1=-2*c;a2=1-al/A;}
+  else if(type==='ls'){b0=A*((A+1)-(A-1)*c+k);b1=2*A*((A-1)-(A+1)*c);b2=A*((A+1)-(A-1)*c-k);a0=(A+1)+(A-1)*c+k;a1=-2*((A-1)+(A+1)*c);a2=(A+1)+(A-1)*c-k;}
+  else{b0=A*((A+1)+(A-1)*c+k);b1=-2*A*((A-1)+(A+1)*c);b2=A*((A+1)+(A-1)*c-k);a0=(A+1)-(A-1)*c+k;a1=2*((A-1)-(A+1)*c);a2=(A+1)-(A-1)*c-k;}
+  return [b0/a0,b1/a0,b2/a0,a1/a0,a2/a0];
 }
-
-function audioContext(){
- if(!context){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC) throw Error("AudioContext دستیاب نہیں۔");
-  context=new AC();
- }
- return context;
+function filt(x,co,out){
+  out=out||x;const b0=co[0],b1=co[1],b2=co[2],a1=co[3],a2=co[4];let z1=0,z2=0;
+  for(let i=0;i<x.length;i++){const v=x[i],y=b0*v+z1;z1=b1*v-a1*y+z2;z2=b2*v-a2*y;out[i]=y;}
+  return out;
 }
-
-fields.forEach(([id,label,min,max,step])=>{
- const box=document.createElement("div");
-
- box.className="control";
-
- box.innerHTML=`
- <label>
-  <span>${label}</span>
-  <span id="${id}Value"></span>
- </label>
- <input type="range" id="${id}"
- min="${min}" max="${max}" step="${step}">
- `;
-
- $("controls").appendChild(box);
-
- $(id).oninput=()=>{
-  showValues();
-  save();
-  markChanged();
- };
-});
-
-function showValues(){
- fields.forEach(([id])=>{
-  $(id+"Value").textContent=
-  $(id).value+
-  (["warm","clarity"].includes(id)?" dB":"%");
- });
-}
-
-function settings(){
- const s={};
-
- fields.forEach(([id])=>{
-  s[id]=Number($(id).value);
- });
-
- s.room=$("room").checked;
- return s;
-}
-
-function applyPreset(name){
- const values=presets[name]||presets.ultra;
-
- fields.forEach(([id],i)=>{
-  $(id).value=values[i];
- });
-
- showValues();
-}
-
-function save(){
- try{
-  localStorage.setItem("voicepro_v3",JSON.stringify({
-   locked,
-   preset:$("preset").value,
-   values:settings()
-  }));
- }catch(e){}
-}
-
-function load(){
- applyPreset("ultra");
-
- try{
-  const obj=JSON.parse(
-   localStorage.getItem("voicepro_v3")||"null"
-  );
-
-  if(obj){
-   locked=obj.locked!==false;
-
-   if(presets[obj.preset]){
-    $("preset").value=obj.preset;
-   }
-
-   fields.forEach(([id])=>{
-    if(Number.isFinite(obj.values?.[id])){
-     $(id).value=obj.values[id];
+function makeFFT(n){
+  const rev=new Uint32Array(n),cs=new Float64Array(n/2),sn=new Float64Array(n/2);
+  let bits=0;while((1<<bits)<n)bits++;
+  for(let i=0;i<n;i++){let r=0;for(let b=0;b<bits;b++)if(i&(1<<b))r|=1<<(bits-1-b);rev[i]=r;}
+  for(let i=0;i<n/2;i++){cs[i]=Math.cos(2*Math.PI*i/n);sn[i]=Math.sin(2*Math.PI*i/n);}
+  return function(re,im,inv){
+    for(let i=0;i<n;i++){const r=rev[i];if(r>i){let t=re[i];re[i]=re[r];re[r]=t;t=im[i];im[i]=im[r];im[r]=t;}}
+    for(let size=2;size<=n;size*=2){
+      const half=size/2,step=n/size;
+      for(let i=0;i<n;i+=size){
+        for(let j=0,k=0;j<half;j++,k+=step){
+          const wr=cs[k],wi=inv?sn[k]:-sn[k],p=i+j,q=p+half;
+          const xr=re[q]*wr-im[q]*wi,xi=re[q]*wi+im[q]*wr;
+          re[q]=re[p]-xr;im[q]=im[p]-xi;re[p]+=xr;im[p]+=xi;
+        }
+      }
     }
-   });
-
-   $("room").checked=!!obj.values?.room;
-  }
- }catch(e){}
-
- showValues();
- update();
-}
-
-function update(){
- $("lock").textContent=locked?
- "🔒 Locked":"🔓 Unlocked";
-
- $("lock").disabled=busy||recording;
-
- fields.forEach(([id])=>{
-  $(id).disabled=locked||busy||recording;
- });
-
- $("room").disabled=locked||busy||recording;
- $("preset").disabled=locked||busy||recording;
- $("reset").disabled=locked||busy||recording;
-
- $("upload").disabled=busy||recording;
- $("record").disabled=busy;
-
- $("enhance").disabled=
- busy||recording||!originalBuffer;
-
- $("download").disabled=
- busy||recording||!enhancedURL;
-
- $("processed").disabled=
- busy||recording||!enhancedURL;
-
- $("original").disabled=
- busy||recording||!originalURL;
-}
-
-function markChanged(){
- if(enhancedURL){
-  status("سیٹنگز تبدیل ہوگئیں۔ دوبارہ Enhance کریں۔");
- }
-}
-
-$("lock").onclick=()=>{
- locked=!locked;
- update();
- save();
-
- status(locked?
- "🔒 سیٹنگز لاک ہوگئیں۔":
- "🔓 اب سیٹنگز تبدیل کرسکتے ہیں۔");
-};
-
-$("preset").onchange=()=>{
- applyPreset($("preset").value);
- save();
- markChanged();
-};
-
-$("room").onchange=()=>{
- save();
- markChanged();
-};
-
-$("reset").onclick=()=>{
- $("preset").value="ultra";
- $("room").checked=false;
- applyPreset("ultra");
- save();
- markChanged();
-};
-
-function formatTime(seconds){
- return String(Math.floor(seconds/60)).padStart(2,"0")
- +":"+
- String(Math.floor(seconds%60)).padStart(2,"0");
-}
-
-function drawWave(data){
- const c=$("wave");
- const g=c.getContext("2d");
-
- const w=c.width,h=c.height;
-
- g.clearRect(0,0,w,h);
-
- const gradient=g.createLinearGradient(0,0,w,0);
-
- gradient.addColorStop(0,"#42efbf");
- gradient.addColorStop(.5,"#40baff");
- gradient.addColorStop(1,"#a675ff");
-
- g.fillStyle=gradient;
-
- const bars=180;
- const step=Math.max(1,Math.floor(data.length/bars));
-
- for(let i=0;i<bars;i++){
-  let peak=0;
-
-  for(let j=i*step;
-   j<Math.min(data.length,(i+1)*step);
-   j+=Math.max(1,Math.floor(step/200))){
-
-   peak=Math.max(peak,Math.abs(data[j]));
-  }
-
-  const height=Math.max(3,peak*h*.95);
-
-  g.fillRect(i*w/bars,(h-height)/2,3,height);
- }
-}
-
-function wavBlob(data,rate){
- const buffer=new ArrayBuffer(44+data.length*2);
- const view=new DataView(buffer);
-
- function text(offset,str){
-  for(let i=0;i<str.length;i++){
-   view.setUint8(offset+i,str.charCodeAt(i));
-  }
- }
-
- text(0,"RIFF");
- view.setUint32(4,36+data.length*2,true);
- text(8,"WAVE");
- text(12,"fmt ");
- view.setUint32(16,16,true);
- view.setUint16(20,1,true);
- view.setUint16(22,1,true);
- view.setUint32(24,rate,true);
- view.setUint32(28,rate*2,true);
- view.setUint16(32,2,true);
- view.setUint16(34,16,true);
- text(36,"data");
- view.setUint32(40,data.length*2,true);
-
- for(let i=0;i<data.length;i++){
-  const x=clamp(data[i],-1,1);
-  view.setInt16(
-   44+i*2,
-   Math.round(x<0?x*32768:x*32767),
-   true
-  );
- }
-
- return new Blob([buffer],{type:"audio/wav"});
-}
-
-function switchAudio(enhanced){
- const player=$("player");
- const url=enhanced?enhancedURL:originalURL;
-
- if(!url)return;
-
- const time=player.currentTime||0;
- const playing=!player.paused;
-
- player.pause();
- player.src=url;
-
- player.onloadedmetadata=()=>{
-  player.currentTime=Math.min(
-   time,Number.isFinite(player.duration)?
-   player.duration:time
-  );
-
-  if(playing)player.play().catch(()=>{});
- };
-
- $("original").classList.toggle("active",!enhanced);
- $("processed").classList.toggle("active",enhanced);
-
- const audio=enhanced?enhancedBuffer:originalBuffer;
-
- if(audio)drawWave(audio.getChannelData(0));
-}
-
-$("original").onclick=()=>switchAudio(false);
-$("processed").onclick=()=>switchAudio(true);
-
-async function loadAudio(blob,name){
- busy=true;
- update();
- progress(0);
-
- try{
-  status("آڈیو پڑھ رہے ہیں…");
-
-  $("player").pause();
-
-  const ac=audioContext();
-
-  const decoded=await ac.decodeAudioData(
-   await blob.arrayBuffer()
-  );
-
-  if(decoded.duration<.1){
-   throw Error("آڈیو بہت مختصر ہے۔");
-  }
-
-  const mono=ac.createBuffer(
-   1,decoded.length,decoded.sampleRate
-  );
-
-  const target=mono.getChannelData(0);
-
-  for(let c=0;c<decoded.numberOfChannels;c++){
-   const channel=decoded.getChannelData(c);
-
-   for(let i=0;i<target.length;i++){
-    target[i]+=channel[i]/decoded.numberOfChannels;
-   }
-  }
-
-  if(originalURL)URL.revokeObjectURL(originalURL);
-  if(enhancedURL)URL.revokeObjectURL(enhancedURL);
-
-  originalBuffer=mono;
-  enhancedBuffer=null;
-  enhancedURL=null;
-
-  originalURL=URL.createObjectURL(
-   wavBlob(target,mono.sampleRate)
-  );
-
-  $("filename").textContent=name;
-
-  $("timer").textContent=formatTime(mono.duration);
-
-  $("player").src=originalURL;
-
-  $("original").classList.add("active");
-  $("processed").classList.remove("active");
-
-  drawWave(target);
-
-  status("✅ آڈیو تیار ہے۔ Magic Enhance دبائیں۔");
-
- }catch(e){
-  status("آڈیو نہیں کھلی: "+e.message);
-
- }finally{
-  busy=false;
-  update();
- }
-}
-
-$("upload").onclick=()=>$("file").click();
-
-$("file").onchange=async e=>{
- const file=e.target.files[0];
-
- if(file)await loadAudio(file,file.name);
-
- e.target.value="";
-};
-
-$("record").onclick=async()=>{
- if(recording){
-  if(recorder?.state==="recording"){
-   busy=true;
-   update();
-   recorder.stop();
-  }
-  return;
- }
-
- busy=true;
- update();
-
- try{
-  if(!window.isSecureContext||
-    !navigator.mediaDevices?.getUserMedia){
-   throw Error(
-    "اس ماحول میں مائیک دستیاب نہیں۔ آڈیو اپلوڈ کریں یا HTTPS استعمال کریں۔"
-   );
-  }
-
-  if(!window.MediaRecorder){
-   throw Error("یہ براؤزر ریکارڈنگ سپورٹ نہیں کرتا۔");
-  }
-
-  $("player").pause();
-
-  status("مائیک کی اجازت کا انتظار…");
-
-  stream=await navigator.mediaDevices.getUserMedia({
-   audio:{
-    channelCount:{ideal:1},
-    echoCancellation:{ideal:false},
-    noiseSuppression:{ideal:true},
-    autoGainControl:{ideal:false}
-   }
-  });
-
-  const chunks=[];
-
-  recorder=new MediaRecorder(stream);
-
-  recorder.ondataavailable=e=>{
-   if(e.data.size)chunks.push(e.data);
+    if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n;}
   };
-
-  recorder.onstop=async()=>{
-   clearInterval(timer);
-
-   stream.getTracks().forEach(t=>t.stop());
-
-   recording=false;
-   $("record").textContent="🎤 ریکارڈ";
-
-   if(!chunks.length){
-    busy=false;
-    update();
-    status("ریکارڈنگ خالی ہے۔");
-    return;
-   }
-
-   const blob=new Blob(chunks,{
-    type:recorder.mimeType||chunks[0].type
-   });
-
-   await loadAudio(blob,"Voice Recording");
-  };
-
-  recorder.onerror=()=>{
-   clearInterval(timer);
-   stream?.getTracks().forEach(t=>t.stop());
-
-   recording=false;
-   busy=false;
-
-   $("record").textContent="🎤 ریکارڈ";
-
-   status("ریکارڈنگ میں مسئلہ پیش آیا۔");
-   update();
-  };
-
-  recorder.start();
-
-  recording=true;
-  startTime=Date.now();
-
-  $("record").textContent="⏹ روکیں";
-
-  status("🔴 ریکارڈنگ جاری ہے۔");
-
-  timer=setInterval(()=>{
-   $("timer").textContent=
-   formatTime((Date.now()-startTime)/1000);
-  },250);
-
- }catch(e){
-  stream?.getTracks().forEach(t=>t.stop());
-
-  status(
-   e.name==="NotAllowedError"?
-   "مائیکروفون کی اجازت نہیں ملی۔ آڈیو اپلوڈ کا آپشن استعمال کرسکتے ہیں۔":
-   e.message
-  );
-
- }finally{
-  busy=false;
-  update();
- }
-};
-
-/* Radix-2 FFT */
-
-function fft(re,im,inverse=false){
- const n=re.length;
-
- for(let i=1,j=0;i<n;i++){
-  let bit=n>>1;
-
-  for(;j&bit;bit>>=1)j^=bit;
-
-  j^=bit;
-
-  if(i<j){
-   let t=re[i];
-   re[i]=re[j];
-   re[j]=t;
-
-   t=im[i];
-   im[i]=im[j];
-   im[j]=t;
+}
+function frameRms(x,L){
+  const n=Math.floor(x.length/L),r=new Float32Array(Math.max(n,1));
+  for(let f=0;f<n;f++){let s=0;const o=f*L;for(let i=0;i<L;i++){const v=x[o+i];s+=v*v;}r[f]=Math.sqrt(s/L);}
+  return r;
+}
+function pct(a,p){const s=Float32Array.from(a).sort();return s[Math.min(s.length-1,Math.floor(p*s.length))];}
+const dB=v=>20*Math.log10(Math.max(v,1e-9));
+function analyze(x){
+  const r=frameRms(x,2400),nz=pct(r,0.1),sp=pct(r,0.9);
+  let mid=0;for(let i=0;i<r.length;i++)if(r[i]>nz*2&&r[i]<sp*0.25)mid++;
+  return {snr:Math.min(90,dB(sp)-dB(nz)),mid:mid/r.length};
+}
+/* ---- hum detection (50/60 Hz) + notch removal ---- */
+function goertzel(x,o,L,f){
+  const c=2*Math.cos(2*Math.PI*f/SR);let s1=0,s2=0;
+  for(let i=0;i<L;i++){const s0=x[o+i]+c*s1-s2;s2=s1;s1=s0;}
+  return s1*s1+s2*s2-c*s1*s2;
+}
+function tone(x,f,offs,L){
+  let p=0,q=0;
+  for(const o of offs){p+=goertzel(x,o,L,f);q+=goertzel(x,o,L,f-6)+goertzel(x,o,L,f+6);}
+  return p/(q/2+1e-20);
+}
+function dehum(x){
+  const n=x.length,L=SR;if(n<L)return 0;
+  const nb=Math.min(20,Math.floor(n/L)),offs=[];
+  for(let b=0;b<nb;b++)offs.push(Math.floor(b*(n-L)/Math.max(1,nb-1)));
+  const r50=Math.max(tone(x,50,offs,L),tone(x,100,offs,L)/2.5);
+  const r60=Math.max(tone(x,60,offs,L),tone(x,120,offs,L)/2.5);
+  if(Math.max(r50,r60)<10)return 0;
+  const base=r50>=r60?50:60;
+  for(let h=1;h<=8;h++){
+    const f=base*h;
+    if(h===1||tone(x,f,offs,L)>4)filt(x,biquad('nt',f,30,0));
   }
- }
-
- for(let len=2;len<=n;len<<=1){
-  const angle=(inverse?2:-2)*Math.PI/len;
-  const wr0=Math.cos(angle);
-  const wi0=Math.sin(angle);
-
-  for(let i=0;i<n;i+=len){
-   let wr=1,wi=0;
-
-   for(let j=0;j<len/2;j++){
-    const a=i+j,b=a+len/2;
-
-    const vr=re[b]*wr-im[b]*wi;
-    const vi=re[b]*wi+im[b]*wr;
-
-    re[b]=re[a]-vr;
-    im[b]=im[a]-vi;
-
-    re[a]+=vr;
-    im[a]+=vi;
-
-    const next=wr*wr0-wi*wi0;
-    wi=wr*wi0+wi*wr0;
-    wr=next;
-   }
+  return base;
+}
+function findLag(x,y,n){
+  const M=1024,seg=Math.min(24000,n-M);if(seg<4800)return 0;
+  let pk=0,pi=0;for(let i=0;i<n;i+=64){const a=Math.abs(x[i]);if(a>pk){pk=a;pi=i;}}
+  const s=Math.max(0,Math.min((pi-seg/2)|0,n-seg-M));
+  let best=0,bv=-1e30;
+  for(let l=0;l<=M;l++){let c=0;for(let i=0;i<seg;i+=2)c+=x[s+i]*y[s+i+l];if(c>bv){bv=c;best=l;}}
+  return best;
+}
+function aiDenoise(x,amt,P){
+  const st=rn.createDenoiseState(),F=rn.frameSize||480,n=x.length;
+  const total=Math.ceil((n+1024)/F)*F,y=new Float32Array(total),fr=new Float32Array(F);
+  let cnt=0;
+  for(let p=0;p<total;p+=F){
+    for(let i=0;i<F;i++){const j=p+i;fr[i]=j<n?x[j]*32768:0;}
+    st.processFrame(fr);
+    for(let i=0;i<F;i++)y[p+i]=fr[i]/32768;
+    if((++cnt)%500===0)P(0.05+0.4*p/total,'ai');
   }
- }
-
- if(inverse){
+  if(st.destroy)st.destroy();
+  const lag=findLag(x,y,n);
+  for(let i=0;i<n;i++)x[i]=x[i]*(1-amt)+y[i+lag]*amt;
+}
+/* ---- adaptive noise tracking (minimum statistics) + decision-directed Wiener + de-reverb ---- */
+function spectral(x,nr,dr,P){
+  const N=2048,H=512,K=N/2+1,n=x.length,fft=makeFFT(N);
+  const w=new Float32Array(N);for(let i=0;i<N;i++)w[i]=0.5-0.5*Math.cos(2*Math.PI*i/N);
+  const re=new Float32Array(N),im=new Float32Array(N),noise=new Float32Array(K);
+  if(nr>0){
+    const r=frameRms(x,N),thr=pct(r,0.1);let cnt=0;
+    for(let f=0;f<r.length&&cnt<150;f++){
+      if(r[f]<=thr&&(f+1)*N<=n){
+        for(let i=0;i<N;i++){re[i]=x[f*N+i]*w[i];im[i]=0;}
+        fft(re,im,false);
+        for(let k=0;k<K;k++)noise[k]+=Math.hypot(re[k],im[k]);
+        cnt++;
+      }
+    }
+    if(cnt)for(let k=0;k<K;k++)noise[k]/=cnt;
+  }
+  const out=new Float32Array(n),gs=new Float32Array(K).fill(1),g=new Float32Array(K),S=new Float32Array(K);
+  const sm=new Float32Array(K),mc=new Float32Array(K).fill(1e30),mp=new Float32Array(K),pc=new Float32Array(K);
+  const D=5,hist=[];for(let d=0;d<D;d++)hist.push(new Float32Array(K));
+  let hi=0,fc=0,tc=0,rots=0;
+  const U=94,over=1+1.5*nr,fl=Math.pow(10,-(6+24*nr)/20),rfl=1-0.7*dr,total=(n+N)/H;
+  for(let pos=-N+H;pos<n;pos+=H,fc++){
+    for(let i=0;i<N;i++){const j=pos+i;re[i]=(j>=0&&j<n)?x[j]*w[i]:0;im[i]=0;}
+    fft(re,im,false);
+    const valid=nr>0&&pos>=0&&pos+N<=n;
+    let rot=false;
+    if(valid){tc++;rot=tc%U===0;if(rot)rots++;}
+    const late=hist[hi];
+    for(let k=0;k<K;k++){
+      const m=Math.hypot(re[k],im[k]);let gg=1;
+      if(nr>0){
+        if(valid){
+          sm[k]=tc>1?0.8*sm[k]+0.2*m:m;
+          if(sm[k]<mc[k])mc[k]=sm[k];
+          if(rot){mp[k]=mc[k];mc[k]=sm[k];}
+        }
+        const ne=rots>0?Math.min(mp[k],mc[k])*2:noise[k];
+        const nk=ne*over,n2=nk*nk+1e-20,post=m*m/n2;
+        const pr=0.92*pc[k]/n2+0.08*Math.max(post-1,0);
+        gg=pr/(1+pr);if(gg<fl)gg=fl;
+        pc[k]=gg*gg*m*m;
+      }
+      if(dr>0){
+        let gr=1-dr*0.4*late[k]/(m+1e-12);
+        if(gr<rfl)gr=rfl;
+        gg*=gr;
+      }
+      g[k]=gg;S[k]=0.6*S[k]+0.4*m;
+    }
+    late.set(S);hi=(hi+1)%D;
+    for(let k=0;k<K;k++){
+      const t=(g[k>0?k-1:0]+2*g[k]+g[k<K-1?k+1:k])/4,p=gs[k];
+      gs[k]=t>p?p+(t-p)*0.7:p+(t-p)*0.35;
+    }
+    for(let k=0;k<K;k++){re[k]*=gs[k];im[k]*=gs[k];}
+    for(let k=1;k<N/2;k++){re[N-k]*=gs[k];im[N-k]*=gs[k];}
+    fft(re,im,true);
+    for(let i=0;i<N;i++){const j=pos+i;if(j>=0&&j<n)out[j]+=re[i]*w[i]/1.5;}
+    if(fc%300===0)P(0.45+0.35*fc/total,'dsp');
+  }
+  x.set(out);
+}
+function deess(x,amt){
+  const n=x.length,hs=filt(x,biquad('hp',5500,0.707,0),new Float32Array(n));
+  const at=Math.exp(-1/(0.001*SR)),rl=Math.exp(-1/(0.04*SR)),thr=0.5-0.3*amt,minG=1-0.75*amt;
+  let eh=0,ef=0,gs=1;
   for(let i=0;i<n;i++){
-   re[i]/=n;
-   im[i]/=n;
+    const h=hs[i],ah=Math.abs(h),af=Math.abs(x[i]);
+    eh=ah>eh?at*eh+(1-at)*ah:rl*eh+(1-rl)*ah;
+    ef=af>ef?at*ef+(1-at)*af:rl*ef+(1-rl)*af;
+    let gg=1;
+    if(ef>1e-4&&eh>thr*ef){gg=thr*ef/eh;if(gg<minG)gg=minG;}
+    gs+=(gg-gs)*0.01;
+    x[i]+=h*(gs-1);
   }
- }
+}
+function comp(x,amt){
+  const thr=-18-8*amt,sl=1-1/(1.5+2.5*amt);
+  const at=Math.exp(-1/(0.005*SR)),rl=Math.exp(-1/(0.12*SR));let env=0;
+  for(let i=0;i<x.length;i++){
+    const a=Math.abs(x[i]);
+    env=a>env?at*env+(1-at)*a:rl*env+(1-rl)*a;
+    const l=20*Math.log10(env+1e-9);
+    if(l>thr)x[i]*=Math.pow(10,-(l-thr)*sl/20);
+  }
+}
+function leveler(x,ref){
+  const L=4800,r=frameRms(x,L),nf=r.length,gt=ref*0.056,g=new Float32Array(nf+1);
+  let cur=1,sm=1;
+  for(let f=0;f<nf;f++){
+    if(r[f]>gt)cur=Math.min(2,Math.max(0.5,ref/r[f]));
+    sm+=(cur-sm)*0.15;g[f]=sm;
+  }
+  g[nf]=sm;
+  for(let i=0;i<x.length;i++){
+    let fp=i/L-0.5;if(fp<0)fp=0;
+    const f0=Math.min(nf,Math.floor(fp)),f1=Math.min(nf,f0+1),fr=fp-Math.floor(fp);
+    x[i]*=g[f0]+(g[f1]-g[f0])*fr;
+  }
+}
+function lufs(x){
+  const n=x.length;
+  const y=filt(x,[1.53512485958697,-2.69169618940638,1.19839281085285,-1.69065929318241,0.73248077421585],new Float32Array(n));
+  filt(y,[1,-2,1,-1.99004745483398,0.99007225036621]);
+  const Lf=v=>-0.691+10*Math.log10(v+1e-12),B=19200,Hp=4800,p=[];
+  for(let o=0;o+B<=n;o+=Hp){let s=0;for(let i=0;i<B;i++){const v=y[o+i];s+=v*v;}p.push(s/B);}
+  if(!p.length){let s=0;for(let i=0;i<n;i++)s+=y[i]*y[i];return Lf(s/Math.max(n,1));}
+  let a=p.filter(v=>Lf(v)>-70);if(!a.length)return -70;
+  let m=a.reduce((s,v)=>s+v,0)/a.length;
+  const rg=Lf(m)-10;a=a.filter(v=>Lf(v)>rg);
+  if(!a.length)return Lf(m);
+  m=a.reduce((s,v)=>s+v,0)/a.length;
+  return Lf(m);
+}
+function limit(x,ceil){
+  const n=x.length,g=new Float32Array(n),step=1/240;let nx=1;
+  for(let i=n-1;i>=0;i--){
+    const a=Math.abs(x[i]);let t=a>ceil?ceil/a:1;
+    const r=nx+step;if(r<t)t=r;
+    g[i]=t;nx=t;
+  }
+  let c=1;const rel=1-Math.exp(-1/(0.08*SR));
+  for(let i=0;i<n;i++){const t=g[i];c=t<c?t:c+(t-c)*rel;x[i]*=c;}
+}
+/* ---- true peak (4x oversampled, windowed sinc) ---- */
+const TPK=(()=>{
+  const k=[];
+  for(let p=1;p<4;p++){
+    const f=p/4,a=new Float32Array(12);
+    for(let j=0;j<12;j++){const t=f-(j-5);a[j]=Math.sin(Math.PI*t)/(Math.PI*t)*(0.5+0.5*Math.cos(Math.PI*t/6));}
+    k.push(a);
+  }
+  return k;
+})();
+function truePeak(x){
+  const n=x.length;let pk=0;
+  for(let i=0;i<n;i++){const a=Math.abs(x[i]);if(a>pk)pk=a;}
+  const th=pk*0.7;let tp=pk;
+  for(let i=5;i<n-6;i++){
+    if(Math.abs(x[i])<th&&Math.abs(x[i+1])<th)continue;
+    for(let p=0;p<3;p++){
+      const h=TPK[p];let s=0;
+      for(let j=0;j<12;j++)s+=x[i-5+j]*h[j];
+      s=Math.abs(s);if(s>tp)tp=s;
+    }
+  }
+  return tp;
+}
+function trimIdx(x){
+  const L=960,r=frameRms(x,L),thr=Math.max(pct(r,0.9)*0.03,0.001);
+  let a=0,b=r.length-1;
+  while(a<b&&r[a]<thr)a++;
+  while(b>a&&r[b]<thr)b--;
+  return [Math.max(0,a*L-7200),Math.min(x.length,(b+1)*L+7200)];
+}
+function run(id,x,s){
+  const P=(p,st)=>postMessage({type:'prog',id,p,st});
+  const n=x.length,info={};
+  info.lin=lufs(x);
+  info.hum=s.hum?dehum(x):0;
+  filt(x,biquad('hp',80,0.707,0));
+  const an=analyze(x);info.snr=Math.round(an.snr);
+  if(s.auto){
+    s=Object.assign({},s,{ai:100,nr:an.snr<12?70:an.snr<20?50:an.snr<30?35:20,
+      dr:Math.round(Math.max(0,Math.min(60,(an.mid-0.25)*200))),
+      ds:40,warm:1.5,pres:2,air:1.5,comp:50,level:1,lufs:-16,nat:15});
+  }
+  const nat=s.nat/100*0.4,dry=nat>0?x.slice():null;
+  let nr=s.nr/100;info.ai=false;
+  if(s.ai>0){
+    if(rn){P(0.05,'ai');aiDenoise(x,s.ai/100,P);info.ai=true;}
+    else nr=Math.max(nr,s.ai/100*0.7);
+  }
+  P(0.45,'dsp');
+  if(nr>0||s.dr>0)spectral(x,nr,s.dr/100,P);
+  P(0.8,'fx');
+  const sp=pct(frameRms(x,2400),0.9),pg=Math.min(100,0.1/Math.max(sp,1e-6));
+  for(let i=0;i<n;i++)x[i]*=pg;
+  if(s.ds>0)deess(x,s.ds/100);
+  if(s.warm)filt(x,biquad('ls',200,0.707,s.warm));
+  if(s.pres)filt(x,biquad('pk',3500,0.9,s.pres));
+  if(s.air)filt(x,biquad('hs',10000,0.707,s.air));
+  if(s.comp>0)comp(x,s.comp/100);
+  if(dry)for(let i=0;i<n;i++)x[i]=x[i]*(1-nat)+dry[i]*pg*nat;
+  if(s.level)leveler(x,0.07);
+  P(0.9,'norm');
+  let g=Math.pow(10,(s.lufs-lufs(x))/20);if(!isFinite(g)||g>100)g=1;
+  for(let i=0;i<n;i++)x[i]*=g;
+  const CEIL=0.891;
+  limit(x,CEIL);
+  const tp=truePeak(x);
+  if(tp>CEIL){const k=CEIL/tp;for(let i=0;i<n;i++)x[i]*=k;}
+  info.tp=dB(Math.min(tp,CEIL));
+  let out=x,t0=0;
+  if(s.trim){const ab=trimIdx(x);out=x.slice(ab[0],ab[1]);t0=ab[0];}
+  info.lout=lufs(out);info.snr2=Math.round(analyze(out).snr);
+  P(1,'done');
+  postMessage({type:'done',id,out,trim:t0,info},[out.buffer]);
+}
+onmessage=async e=>{
+  const d=e.data;
+  if(d.cmd==='init'){const ok=await loadAI();postMessage({type:'ai',ok});}
+  else if(d.cmd==='run'){
+    try{run(d.id,d.x,d.s);}
+    catch(err){postMessage({type:'err',id:d.id,msg:String(err&&err.message||err)});}
+  }
+};
+</script>
+
+<!-- ================= UI ================= -->
+<script>
+const SR=48000,LAME='https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+ur:{title:'وائس اسٹوڈیو 4.0',sub:'AI + ایڈاپٹو DSP آواز صاف کرنے کا نظام — مکمل طور پر آپ کے براؤزر میں',
+ drop:'آڈیو فائلیں یہاں ڈراپ کریں یا منتخب کریں',pick:'📁 فائلیں منتخب کریں',rec:'🎤 ریکارڈ کریں',stop:'⏹ ریکارڈنگ روکیں',
+ mode:'موڈ',m_auto:'اسمارٹ آٹو',m_ultra:'الٹرا کلین',m_podcast:'پوڈکاسٹ',m_youtube:'یوٹیوب',m_teacher:'ٹیچر',m_manual:'مینول',
+ adv:'مینول اسٹوڈیو (تفصیلی کنٹرول)',s_ai:'AI شور ہٹانا',s_nr:'ایڈاپٹو شور کمی',s_dr:'گونج کمی',s_ds:'ڈی-ایسر',
+ s_warm:'گرمجوشی (dB)',s_pres:'وضاحت (dB)',s_air:'ایئر (dB)',s_comp:'کمپریسر',s_lufs:'لاؤڈنیس (LUFS)',s_nat:'قدرتی پن',
+ lvl:'آٹو لیولنگ',hum:'بجلی کی بھنبھناہٹ (50/60 Hz) خودکار ہٹائیں',trim:'شروع اور آخر کی خاموشی کاٹیں',
+ preset:'پری سیٹ:',save:'محفوظ کریں',del:'حذف کریں',pname:'پری سیٹ کا نام؟',
+ go:'✨ پروسیس کریں',dlAll:'⬇ سب ڈاؤن لوڈ (ZIP)',files:'فائلیں',empty:'ابھی کوئی فائل شامل نہیں۔',wait:'انتظار میں',
+ ai_load:'AI لوڈ ہو رہا ہے…',ai_ok:'AI فعال (RNNoise)',ai_no:'DSP موڈ (AI دستیاب نہیں)',abA:'A: اصل آواز',abB:'B: صاف آواز',
+ lm:'موازنے میں لاؤڈنیس برابر رکھیں',keys:'شارٹ کٹ: Space = چلائیں/روکیں، A = اصل، B = صاف',
+ priv:'آپ کی آڈیو کہیں اپلوڈ نہیں ہوتی؛ تمام پروسیسنگ آپ کے اپنے آلے پر ہوتی ہے۔',
+ micfail:'مائیک تک رسائی نہیں ملی۔',mp3fail:'MP3 انکوڈر لوڈ نہیں ہوا؛ WAV محفوظ کی جا رہی ہے۔',decfail:'فائل ڈی کوڈ نہیں ہو سکی'},
+en:{title:'Voice Studio 4.0',sub:'AI + adaptive DSP voice cleaning — entirely in your browser',
+ drop:'Drop audio files here or choose them',pick:'📁 Choose files',rec:'🎤 Record',stop:'⏹ Stop recording',
+ mode:'Mode',m_auto:'Smart Auto',m_ultra:'Ultra Clean',m_podcast:'Podcast',m_youtube:'YouTube',m_teacher:'Teacher',m_manual:'Manual',
+ adv:'Manual Studio (detailed controls)',s_ai:'AI denoise',s_nr:'Adaptive noise reduction',s_dr:'De-reverb',s_ds:'De-esser',
+ s_warm:'Warmth (dB)',s_pres:'Presence (dB)',s_air:'Air (dB)',s_comp:'Compressor',s_lufs:'Loudness (LUFS)',s_nat:'Naturalness',
+ lvl:'Auto leveling',hum:'Auto-remove mains hum (50/60 Hz)',trim:'Trim leading/trailing silence',
+ preset:'Preset:',save:'Save',del:'Delete',pname:'Preset name?',
+ go:'✨ Process',dlAll:'⬇ Download all (ZIP)',files:'Files',empty:'No files added yet.',wait:'Waiting',
+ ai_load:'Loading AI…',ai_ok:'AI active (RNNoise)',ai_no:'DSP mode (AI unavailable)',abA:'A: Original',abB:'B: Cleaned',
+ lm:'Match loudness when comparing',keys:'Shortcuts: Space = play/pause, A = original, B = cleaned',
+ priv:'Your audio is never uploaded; all processing happens on your device.',
+ micfail:'Could not access the microphone.',mp3fail:'MP3 encoder failed to load; saving WAV instead.',decfail:'Could not decode file'}
+};
+let lang=localStorage.getItem('vs3_lang')||'ur';
+const t=k=>T[lang][k]||k;
+
+/* ---------- modes & sliders ---------- */
+const SL=[['ai',0,100,1,100],['nr',0,100,1,40],['dr',0,100,1,30],['ds',0,100,1,40],['warm',-6,6,0.5,1.5],
+          ['pres',-6,6,0.5,2],['air',-6,6,0.5,1.5],['comp',0,100,1,50],['lufs',-24,-12,1,-16],['nat',0,100,1,15]];
+const MODES={
+ auto:null,
+ ultra:{ai:100,nr:70,dr:50,ds:50,warm:1,pres:2.5,air:2,comp:60,lufs:-16,nat:5,level:1},
+ podcast:{ai:100,nr:40,dr:30,ds:45,warm:2.5,pres:2,air:1.5,comp:65,lufs:-16,nat:15,level:1},
+ youtube:{ai:100,nr:45,dr:25,ds:40,warm:1.5,pres:3,air:2.5,comp:70,lufs:-14,nat:10,level:1},
+ teacher:{ai:100,nr:50,dr:40,ds:30,warm:0.5,pres:4,air:1,comp:55,lufs:-16,nat:10,level:1},
+ manual:null
+};
+let mode='auto';
+$('modes').innerHTML=Object.keys(MODES).map(k=>`<button data-m="${k}" data-i="m_${k}"></button>`).join('');
+$('sliders').innerHTML=SL.map(d=>`<label><span data-i="s_${d[0]}"></span><output id="o_${d[0]}">${d[4]}</output>
+ <input type="range" id="s_${d[0]}" min="${d[1]}" max="${d[2]}" step="${d[3]}" value="${d[4]}" dir="ltr"></label>`).join('');
+function setVals(v){
+  SL.forEach(d=>{if(v[d[0]]!==undefined){$('s_'+d[0]).value=v[d[0]];$('o_'+d[0]).textContent=v[d[0]];}});
+  if(v.level!==undefined)$('lvl').checked=!!v.level;
+}
+function getManual(){const s={};SL.forEach(d=>s[d[0]]=+$('s_'+d[0]).value);s.level=$('lvl').checked?1:0;return s;}
+function getS(){
+  const base={trim:$('trim').checked,hum:$('hum').checked};
+  if(mode==='auto')return Object.assign({auto:1},base);
+  return Object.assign(getManual(),base);
+}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  if(MODES[m])setVals(MODES[m]);
+  if(m==='manual')$('adv').open=true;
+}
+function saveSet(){
+  try{localStorage.setItem('vs4_set',JSON.stringify({mode,fmt:$('fmt').value,trim:$('trim').checked,hum:$('hum').checked,v:getManual()}));}catch(e){}
+}
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){setMode(m);saveSet();}};
+$('sliders').oninput=e=>{
+  const id=e.target.id.slice(2);$('o_'+id).textContent=e.target.value;
+  if(mode!=='manual')setMode('manual');
+};
+$('lvl').onchange=()=>{if(mode!=='manual')setMode('manual');};
+document.querySelector('main').addEventListener('change',saveSet);
+
+/* ---------- presets ---------- */
+function loadPre(){try{return JSON.parse(localStorage.getItem('vs3_pre'))||{};}catch(e){return {};}}
+function renderPre(){
+  $('pre').innerHTML='<option value="">—</option>'+Object.keys(loadPre()).map(k=>`<option>${esc(k)}</option>`).join('');
+}
+$('preSave').onclick=()=>{
+  const name=prompt(t('pname'));if(!name)return;
+  const p=loadPre();p[name]=getManual();localStorage.setItem('vs3_pre',JSON.stringify(p));
+  renderPre();$('pre').value=name;
+};
+$('preDel').onclick=()=>{
+  const k=$('pre').value;if(!k)return;
+  const p=loadPre();delete p[k];localStorage.setItem('vs3_pre',JSON.stringify(p));renderPre();
+};
+$('pre').onchange=()=>{const p=loadPre()[$('pre').value];if(p){setMode('manual');setVals(p);}};
+
+/* ---------- worker ---------- */
+const wk=new Worker(URL.createObjectURL(new Blob([$('wk').textContent],{type:'text/javascript'})));
+let aiOK=null,aiDone;const pend={};
+const aiReady=new Promise(r=>{aiDone=r;setTimeout(r,20000);});
+wk.onmessage=e=>{
+  const d=e.data;
+  if(d.type==='ai'){aiOK=d.ok;aiDone();setBadge();}
+  else if(d.type==='prog'){
+    const it=items.find(i=>i.id===d.id);
+    if(it){it.p=d.p;const b=$('pb_'+d.id);if(b)b.style.width=(d.p*100|0)+'%';}
+  }else if(pend[d.id]){
+    const p=pend[d.id];delete pend[d.id];
+    d.type==='done'?p.res(d):p.rej(new Error(d.msg));
+  }
+};
+wk.postMessage({cmd:'init'});
+function runWorker(id,x,s){
+  return new Promise((res,rej)=>{pend[id]={res,rej};wk.postMessage({cmd:'run',id,x,s},[x.buffer]);});
+}
+function setBadge(){
+  const b=$('aiBadge');
+  b.className='badge'+(aiOK===true?' ok':aiOK===false?' no':'');
+  b.textContent=t(aiOK===true?'ai_ok':aiOK===false?'ai_no':'ai_load');
 }
 
-function percentile(values,p){
- const s=Array.from(values).sort((a,b)=>a-b);
- return s[Math.floor((s.length-1)*p)]||0;
+/* ---------- audio helpers ---------- */
+let ctx=null;
+function getCtx(){
+  if(!ctx){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    try{ctx=new AC({sampleRate:SR});}catch(e){ctx=new AC();}
+  }
+  return ctx;
+}
+async function decode(file){
+  const ab=await file.arrayBuffer(),c=getCtx();
+  let buf=await new Promise((res,rej)=>c.decodeAudioData(ab,res,rej));
+  if(buf.sampleRate!==SR){
+    const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    const off=new OC(1,Math.ceil(buf.duration*SR),SR),src=off.createBufferSource();
+    src.buffer=buf;src.connect(off.destination);src.start();
+    buf=await off.startRendering();
+  }
+  const n=buf.length,ch=buf.numberOfChannels,m=new Float32Array(n);
+  for(let c2=0;c2<ch;c2++){const d=buf.getChannelData(c2);for(let i=0;i<n;i++)m[i]+=d[i]/ch;}
+  return m;
+}
+function wav(x,bits){
+  const bps=bits/8,n=x.length,b=new ArrayBuffer(44+n*bps),v=new DataView(b);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+n*bps,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);
+  v.setUint16(20,bits===32?3:1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);
+  v.setUint32(28,SR*bps,true);v.setUint16(32,bps,true);v.setUint16(34,bits,true);
+  ws(36,'data');v.setUint32(40,n*bps,true);
+  let o=44;
+  for(let i=0;i<n;i++,o+=bps){
+    const s=Math.max(-1,Math.min(1,x[i]));
+    if(bits===16)v.setInt16(o,s<0?s*32768:s*32767,true);
+    else if(bits===24){const q=Math.round(s*8388607);v.setUint8(o,q&255);v.setUint8(o+1,(q>>8)&255);v.setUint8(o+2,(q>>16)&255);}
+    else v.setFloat32(o,s,true);
+  }
+  return new Blob([b],{type:'audio/wav'});
+}
+let lameP=null;
+function loadLame(){
+  return lameP||(lameP=new Promise((res,rej)=>{
+    const s=document.createElement('script');s.src=LAME;
+    s.onload=()=>window.lamejs?res():rej(new Error('lamejs'));
+    s.onerror=()=>{lameP=null;rej(new Error('lamejs'));};
+    document.head.appendChild(s);
+  }));
+}
+async function mp3(x){
+  await loadLame();
+  const enc=new lamejs.Mp3Encoder(1,SR,192),parts=[],B=1152*40,pcm=new Int16Array(B);
+  let cnt=0;
+  for(let o=0;o<x.length;o+=B){
+    const m=Math.min(B,x.length-o);
+    for(let i=0;i<m;i++){const v=Math.max(-1,Math.min(1,x[o+i]));pcm[i]=v<0?v*32768:v*32767;}
+    const d=enc.encodeBuffer(m===B?pcm:pcm.subarray(0,m));
+    if(d.length)parts.push(new Uint8Array(d));
+    if((++cnt)%20===0)await new Promise(r=>setTimeout(r));
+  }
+  const e=enc.flush();if(e.length)parts.push(new Uint8Array(e));
+  return new Blob(parts,{type:'audio/mpeg'});
+}
+let mp3Warned=false;
+async function encodeItem(it){
+  const f=$('fmt').value;
+  if(f==='mp3'){
+    try{return {blob:await mp3(it.out),ext:'mp3'};}
+    catch(e){
+      if(!mp3Warned){mp3Warned=true;alert(t('mp3fail'));}
+      return {blob:wav(it.out,16),ext:'wav'};
+    }
+  }
+  return {blob:wav(it.out,+f),ext:'wav'};
+}
+const baseName=n=>n.replace(/\.[^.]+$/,'');
+function saveBlob(blob,name){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+}
+async function exportItem(it){
+  const r=await encodeItem(it);
+  saveBlob(r.blob,baseName(it.name)+'_clean.'+r.ext);
 }
 
-/* Spectral noise reduction and breath attenuation */
-
-async function spectralClean(x,rate,s){
- const N=1024;
- const H=256;
- const bins=N/2+1;
-
- const win=new Float32Array(N);
-
- for(let i=0;i<N;i++){
-  win[i]=Math.sqrt(
-   .5-.5*Math.cos(2*Math.PI*i/N)
-  );
- }
-
- const re=new Float64Array(N);
- const im=new Float64Array(N);
-
- const output=new Float32Array(x.length);
- const norm=new Float32Array(x.length);
-
- const profile=new Float64Array(bins);
- const previous=new Float64Array(bins);
- previous.fill(1);
-
- const rmsFrames=[];
- const positions=[];
-
- for(let p=0;p<x.length;p+=H){
-  let sum=0;
-  const end=Math.min(x.length,p+N);
-
-  for(let i=p;i<end;i++)sum+=x[i]*x[i];
-
-  rmsFrames.push(Math.sqrt(sum/(end-p)));
-  positions.push(p);
- }
-
- const quiet=percentile(rmsFrames,.12);
- const voice=Math.max(.00001,percentile(rmsFrames,.85));
-
- const floor=Math.min(quiet,voice*.17);
-
- let candidates=positions.filter((p,i)=>
-  s.room?
-  p+N<=rate*.5:
-  rmsFrames[i]<=quiet&&p+N<=x.length
- );
-
- if(!candidates.length)candidates=[0];
-
- const stride=Math.max(1,Math.ceil(candidates.length/120));
- let used=0;
-
- function frame(p){
-  for(let j=0;j<N;j++){
-   re[j]=(x[p+j]||0)*win[j];
-   im[j]=0;
+/* ---------- ZIP (store only, no dependency) ---------- */
+const CRCT=(()=>{
+  const tb=new Uint32Array(256);
+  for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[i]=c>>>0;}
+  return tb;
+})();
+function crc32(u){
+  let c=0xFFFFFFFF;
+  for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);
+  return (c^0xFFFFFFFF)>>>0;
+}
+function zip(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const d=new Date();
+  const tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  const dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const f of files){
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);lh.setUint32(14,crc,true);
+    lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(lh.buffer,nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint16(10,0,true);ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);ch.setUint32(16,crc,true);
+    ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(ch.buffer,nm);
+    off+=30+nm.length+sz;
   }
-  fft(re,im);
- }
-
- for(let i=0;i<candidates.length;i+=stride){
-  frame(candidates[i]);
-
-  for(let k=0;k<bins;k++){
-   profile[k]+=re[k]*re[k]+im[k]*im[k];
-  }
-
-  used++;
- }
-
- for(let k=0;k<bins;k++){
-  profile[k]/=Math.max(1,used);
- }
-
- const strength=s.noise/100;
- const gateAmount=s.gate/100;
- const breathAmount=s.breath/100;
-
- const gateThreshold=Math.max(
-  floor*1.8,voice*.018
- );
-
- let envelope=1;
-
- for(let p=-N+H;p<x.length;p+=H){
-  frame(p);
-
-  let total=0;
-  let highs=0;
-  let logEnergy=0;
-  let count=0;
-  let energy=0;
-
-  for(let j=0;j<N;j++){
-   const v=x[p+j]||0;
-   energy+=v*v;
-  }
-
-  const rms=Math.sqrt(energy/N);
-
-  for(let k=1;k<bins;k++){
-   const hz=k*rate/N;
-   const power=re[k]*re[k]+im[k]*im[k];
-
-   if(hz>=180&&hz<=9000){
-    total+=power;
-    logEnergy+=Math.log(power+1e-12);
-    count++;
-
-    if(hz>=2300)highs+=power;
-   }
-  }
-
-  const highRatio=highs/(total+1e-12);
-
-  const flatness=Math.exp(
-   logEnergy/Math.max(1,count)
-  )/(total/Math.max(1,count)+1e-12);
-
-  const lowLevel=clamp(
-   (voice*.42-rms)/(voice*.32+1e-10),0,1
-  );
-
-  const diffuse=clamp((flatness-.07)/.27,0,1);
-  const airy=clamp((highRatio-.16)/.5,0,1);
-
-  const breathScore=
-   lowLevel*Math.sqrt(diffuse*airy);
-
-  const breathGain=
-   1-breathAmount*.88*breathScore;
-
-  const open=clamp(
-   rms/(gateThreshold+1e-10),0,1
-  );
-
-  const gateGain=
-   1-gateAmount*.88*(1-open*open);
-
-  const target=breathGain*gateGain;
-
-  const speed=target>envelope?.65:.13;
-
-  envelope+=speed*(target-envelope);
-
-  for(let k=0;k<bins;k++){
-   const power=re[k]*re[k]+im[k]*im[k];
-
-   const estimate=
-    profile[k]*strength*(s.room?1.2:.85);
-
-   const floorGain=1-strength*.87;
-
-   let gain=Math.sqrt(
-    Math.max(floorGain*floorGain,
-    1-estimate/(power+1e-12))
-   );
-
-   gain=.68*previous[k]+.32*gain;
-   previous[k]=gain;
-
-   gain*=envelope;
-
-   re[k]*=gain;
-   im[k]*=gain;
-
-   if(k>0&&k<N/2){
-    re[N-k]*=gain;
-    im[N-k]*=gain;
-   }
-  }
-
-  fft(re,im,true);
-
-  for(let j=0;j<N;j++){
-   const index=p+j;
-
-   if(index<0||index>=x.length)continue;
-
-   output[index]+=re[j]*win[j];
-   norm[index]+=win[j]*win[j];
-  }
-
-  if(p>=0&&p%(H*150)===0){
-   progress(8+Math.floor(57*p/x.length));
-   await pause();
-  }
- }
-
- for(let i=0;i<output.length;i++){
-  output[i]/=Math.max(norm[i],1e-7);
- }
-
- return output;
+  let cds=0;for(const p of cd)cds+=p.byteLength;
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+  e.setUint32(12,cds,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e.buffer],{type:'application/zip'});
 }
 
-/* Dynamic high-frequency reduction */
-
-function deEss(data,rate,amount){
- const alpha=Math.exp(
-  -2*Math.PI*4500/rate
- );
-
- const levelCoeff=Math.exp(-1/(rate*.008));
-
- let low=0;
- let hf=0;
- let full=0;
- let gain=1;
-
- for(let i=0;i<data.length;i++){
-  const x=data[i];
-
-  low=alpha*low+(1-alpha)*x;
-
-  const high=x-low;
-
-  hf=levelCoeff*hf+(1-levelCoeff)*high*high;
-  full=levelCoeff*full+(1-levelCoeff)*x*x;
-
-  const ratio=hf/(full+1e-9);
-
-  const reduction=
-   clamp((ratio-.18)/.47,0,1)*
-   amount/100*.72;
-
-  const target=1-reduction;
-
-  gain+=(target-gain)*
-   (target<gain?.012:.0015);
-
-  data[i]=low+high*gain;
- }
+/* ---------- file list ---------- */
+let items=[],nid=1,busy=false;
+function addFiles(fl){
+  for(const f of fl)items.push({id:nid++,name:f.name,file:f,st:'wait',p:0});
+  renderList();
 }
-
-/* Offline studio EQ and compression */
-
-async function studioChain(data,rate,s){
- const Offline=window.OfflineAudioContext||
- window.webkitOfflineAudioContext;
-
- if(!Offline){
-  throw Error("Offline Audio Processing دستیاب نہیں۔");
- }
-
- const ac=new Offline(1,data.length,rate);
-
- const buffer=ac.createBuffer(1,data.length,rate);
-
- buffer.copyToChannel(data,0);
-
- const src=ac.createBufferSource();
- src.buffer=buffer;
-
- function filter(type,hz,gain,q){
-  const node=ac.createBiquadFilter();
-
-  node.type=type;
-  node.frequency.value=Math.min(hz,rate*.45);
-  node.gain.value=gain;
-  node.Q.value=q;
-
-  return node;
- }
-
- const hp=filter("highpass",75,0,.707);
-
- const warmth=filter(
-  "peaking",155,s.warm,.85
- );
-
- const mud=filter(
-  "peaking",330,-1.8,1.1
- );
-
- const presence=filter(
-  "peaking",3100,s.clarity,.9
- );
-
- const air=filter(
-  "highshelf",9000,s.clarity*.33,.7
- );
-
- const comp=ac.createDynamicsCompressor();
-
- comp.threshold.value=-15-s.compress*.12;
- comp.knee.value=12;
- comp.ratio.value=1+s.compress*.038;
- comp.attack.value=.009;
- comp.release.value=.15;
-
- src.connect(hp);
- hp.connect(warmth);
- warmth.connect(mud);
- mud.connect(presence);
- presence.connect(air);
- air.connect(comp);
- comp.connect(ac.destination);
-
- src.start();
-
- const rendered=await ac.startRendering();
-
- return new Float32Array(
-  rendered.getChannelData(0)
- );
+function renderList(){
+  const L=$('list');
+  if(!items.length){L.innerHTML=`<p class="muted">${t('empty')}</p>`;return;}
+  L.innerHTML=items.map(it=>{
+    let st;
+    if(it.st==='wait')st=t('wait');
+    else if(it.st==='work')st=`<div class="bar"><i id="pb_${it.id}" style="width:${it.p*100|0}%"></i></div>`;
+    else if(it.st==='err')st='⚠ '+esc(it.msg||'');
+    else{
+      const i=it.info;
+      st=`✓ <bdi dir="ltr">${i.ai?'AI + DSP':'DSP'} · LUFS ${i.lin.toFixed(1)} → ${i.lout.toFixed(1)} · TP ${i.tp.toFixed(1)} dB · SNR≈ ${i.snr} → ${i.snr2} dB${i.hum?' · Hum '+i.hum+' Hz ✂':''}</bdi>`;
+    }
+    const done=it.st==='done';
+    return `<div class="item"><div class="nm">${esc(it.name)}</div>
+      <div class="bt">${done?`<button data-a="play" data-id="${it.id}">▶ A/B</button><button data-a="dl" data-id="${it.id}">⬇</button>`:''}
+      <button data-a="rm" data-id="${it.id}">✕</button></div>
+      <div class="st">${st}</div></div>`;
+  }).join('');
 }
-
-/* Peak-safe normalization */
-
-function master(data){
- let peak=0;
- let sum=0;
-
- for(let i=0;i<data.length;i++){
-  peak=Math.max(peak,Math.abs(data[i]));
-  sum+=data[i]*data[i];
- }
-
- if(peak<.00001){
-  throw Error("آڈیو میں قابلِ استعمال آواز نہیں ملی۔");
- }
-
- const rms=Math.sqrt(sum/data.length);
-
- const gain=Math.min(
-  .8913/peak,
-  .15/(rms+1e-10),
-  8
- );
-
- for(let i=0;i<data.length;i++){
-  data[i]=clamp(data[i]*gain,-.8913,.8913);
- }
-
- return data;
+$('list').onclick=e=>{
+  const a=e.target.dataset.a;if(!a)return;
+  const it=items.find(i=>i.id===+e.target.dataset.id);if(!it)return;
+  if(a==='play')openPlayer(it);
+  else if(a==='dl')exportItem(it);
+  else if(a==='rm'&&it.st!=='work'){
+    if(pl.it===it)closePlayer();
+    items=items.filter(i=>i!==it);renderList();
+  }
+};
+async function processAll(){
+  if(busy||!items.length)return;
+  busy=true;$('go').disabled=true;
+  getCtx();
+  await aiReady;
+  const s=getS();
+  let todo=items.filter(i=>i.st!=='done');
+  if(!todo.length)todo=items.slice();
+  for(const it of todo){
+    if(!items.includes(it))continue;
+    if(pl.it===it)closePlayer();
+    it.st='work';it.p=0;renderList();
+    try{
+      if(!it.orig){
+        try{it.orig=await decode(it.file);}catch(e){throw new Error(t('decfail'));}
+      }
+      const r=await runWorker(it.id,it.orig.slice(),s);
+      it.out=r.out;it.trim=r.trim;it.info=r.info;it.st='done';
+    }catch(e){it.st='err';it.msg=e.message||String(e);}
+    renderList();
+  }
+  busy=false;$('go').disabled=false;
 }
-
-$("enhance").onclick=async()=>{
- if(!originalBuffer||busy||recording)return;
-
- busy=true;
- update();
-
- $("player").pause();
-
- try{
-  const s=settings();
-  const rate=originalBuffer.sampleRate;
-
-  progress(4);
-  status("🔍 آواز اور شور کا تجزیہ…");
-
-  await pause();
-
-  const x=new Float32Array(
-   originalBuffer.getChannelData(0)
-  );
-
-  status("🎧 شور اور سانس کی آواز کم ہورہی ہے…");
-
-  let clean=await spectralClean(x,rate,s);
-
-  progress(68);
-  status("💎 آواز کی صفائی اور De-Esser…");
-
-  await pause();
-
-  deEss(clean,rate,s.deess);
-
-  progress(75);
-  status("🎙 اسٹوڈیو EQ اور کمپریشن…");
-
-  await pause();
-
-  let result=await studioChain(clean,rate,s);
-
-  progress(90);
-  status("✨ فائنل ماسٹرنگ…");
-
-  await pause();
-
-  result=master(result);
-
-  const ac=audioContext();
-
-  const nextBuffer=ac.createBuffer(
-   1,result.length,rate
-  );
-
-  nextBuffer.copyToChannel(result,0);
-
-  const nextURL=URL.createObjectURL(
-   wavBlob(result,rate)
-  );
-
-  if(enhancedURL)URL.revokeObjectURL(enhancedURL);
-
-  enhancedBuffer=nextBuffer;
-  enhancedURL=nextURL;
-
-  switchAudio(true);
-
-  progress(100);
-
-  status("✅ تیار ہے! Original اور Enhanced کا موازنہ کریں۔");
-
- }catch(e){
-  status("پروسیسنگ مکمل نہیں ہوئی: "+e.message);
-  progress(0);
-
- }finally{
-  busy=false;
-  update();
- }
+$('go').onclick=processAll;
+$('dlAll').onclick=async()=>{
+  const done=items.filter(i=>i.st==='done');
+  if(!done.length)return;
+  if(done.length===1){await exportItem(done[0]);return;}
+  $('dlAll').disabled=true;
+  try{
+    const files=[],used={};
+    for(const it of done){
+      const r=await encodeItem(it);
+      let nm=baseName(it.name)+'_clean',k=nm,c=1;
+      while(used[k+'.'+r.ext])k=nm+'_'+(++c);
+      used[k+'.'+r.ext]=1;
+      files.push({name:k+'.'+r.ext,data:new Uint8Array(await r.blob.arrayBuffer())});
+    }
+    saveBlob(zip(files),'voice_studio_clean.zip');
+  }finally{$('dlAll').disabled=false;}
 };
 
-$("download").onclick=()=>{
- if(!enhancedURL)return;
-
- const a=document.createElement("a");
-
- a.href=enhancedURL;
- a.download="VoicePro-Ultra-"+Date.now()+".wav";
-
- document.body.appendChild(a);
- a.click();
- a.remove();
+/* ---------- input: picker, drag-drop, mic ---------- */
+$('pick').onclick=()=>$('fi').click();
+$('fi').onchange=e=>{addFiles(e.target.files);e.target.value='';};
+const dz=$('drop');
+['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over');}));
+['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over');}));
+dz.addEventListener('drop',e=>{if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files);});
+let mr=null,chunks=[];
+function recUI(){$('rec').textContent=t(mr?'stop':'rec');$('rec').classList.toggle('on',!!mr);}
+$('rec').onclick=async()=>{
+  if(mr){mr.stop();return;}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    chunks=[];mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    mr.onstop=()=>{
+      st.getTracks().forEach(x=>x.stop());
+      const b=new Blob(chunks,{type:mr.mimeType});mr=null;recUI();
+      addFiles([new File([b],'recording_'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.webm',{type:b.type})]);
+    };
+    mr.start();recUI();
+  }catch(e){mr=null;recUI();alert(t('micfail'));}
 };
 
-window.addEventListener("pagehide",()=>{
- stream?.getTracks().forEach(t=>t.stop());
+/* ---------- A/B player: waveform + spectrum ---------- */
+const pl={it:null,a:null,b:null,ga:null,gb:null,an:null,bufA:null,bufB:null,pkA:null,pkB:null,aG:1,t0:0,off:0,on:false,ab:'B',dur:0,tok:0};
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function curPos(){return pl.on?Math.min(pl.dur,getCtx().currentTime-pl.t0+pl.off):pl.off;}
+function stopSrc(){
+  for(const k of ['a','b']){if(pl[k]){try{pl[k].stop();}catch(e){}pl[k].disconnect();pl[k]=null;}}
+}
+function setAB(w){
+  pl.ab=w;
+  if(pl.ga){pl.ga.gain.value=w==='A'?($('lm').checked?pl.aG:1):0;pl.gb.gain.value=w==='B'?1:0;}
+  $('ab').textContent=t(w==='A'?'abA':'abB');$('ab').classList.toggle('on',w==='B');
+}
+function peaks(x,o,len,W){
+  const r=new Float32Array(W),st=len/W;
+  for(let i=0;i<W;i++){
+    const a=o+Math.floor(i*st),b=Math.min(x.length,o+Math.floor((i+1)*st)),step=Math.max(1,((b-a)/200)|0);
+    let m=0;for(let k=a;k<b;k+=step){const v=Math.abs(x[k]);if(v>m)m=v;}
+    r[i]=m;
+  }
+  return r;
+}
+function drawWave(){
+  if(!pl.pkB)return;
+  const cv=$('wf'),g=cv.getContext('2d'),W=cv.width,H=cv.height,mid=H/2;
+  g.clearRect(0,0,W,H);
+  g.fillStyle='#f59e0b';
+  for(let i=0;i<W;i++){const h=Math.min(mid,pl.pkA[i]*mid);g.fillRect(i,mid-h,1,h);}
+  g.fillStyle='#22d3ee';
+  for(let i=0;i<W;i++){const h=Math.min(mid,pl.pkB[i]*mid);g.fillRect(i,mid,1,h);}
+  g.fillStyle='#fff';
+  g.fillRect(pl.dur?curPos()/pl.dur*W:0,0,2,H);
+}
+function updUI(){
+  const p=curPos();
+  $('time').textContent=fmtT(p)+' / '+fmtT(pl.dur);
+  if(document.activeElement!==$('seek'))$('seek').value=pl.dur?p/pl.dur*1000:0;
+  $('pp').textContent=pl.on?'⏸':'▶';
+  drawWave();
+}
+function startPlay(pos){
+  const c=getCtx();c.resume();stopSrc();
+  if(!pl.an){
+    pl.an=c.createAnalyser();pl.an.fftSize=2048;pl.an.connect(c.destination);
+    pl.ga=c.createGain();pl.gb=c.createGain();pl.ga.connect(pl.an);pl.gb.connect(pl.an);
+  }
+  pl.a=c.createBufferSource();pl.a.buffer=pl.bufA;pl.a.connect(pl.ga);
+  pl.b=c.createBufferSource();pl.b.buffer=pl.bufB;pl.b.connect(pl.gb);
+  const tt=c.currentTime+0.03;
+  pl.a.start(tt,Math.min(pos+pl.it.trim/SR,Math.max(0,pl.bufA.duration-0.01)));
+  pl.b.start(tt,Math.min(pos,Math.max(0,pl.dur-0.01)));
+  pl.t0=tt;pl.off=pos;pl.on=true;setAB(pl.ab);draw();
+}
+function pausePlay(){pl.off=curPos();pl.on=false;stopSrc();updUI();}
+function seekTo(pos){
+  if(!pl.it)return;
+  pos=Math.max(0,Math.min(pl.dur,pos));
+  if(pl.on)startPlay(pos);else{pl.off=pos;updUI();}
+}
+function openPlayer(it){
+  if(pl.on)pausePlay();
+  const c=getCtx();pl.it=it;
+  pl.bufA=c.createBuffer(1,it.orig.length,SR);pl.bufA.getChannelData(0).set(it.orig);
+  pl.bufB=c.createBuffer(1,it.out.length,SR);pl.bufB.getChannelData(0).set(it.out);
+  pl.dur=pl.bufB.duration;pl.off=0;
+  pl.pkA=peaks(it.orig,it.trim,it.out.length,800);
+  pl.pkB=peaks(it.out,0,it.out.length,800);
+  let g=Math.pow(10,(it.info.lout-it.info.lin)/20);
+  if(!isFinite(g))g=1;
+  g=Math.max(0.1,Math.min(10,g));
+  let mx=0;for(let i=0;i<pl.pkA.length;i++)if(pl.pkA[i]>mx)mx=pl.pkA[i];
+  if(mx>0)g=Math.min(g,0.98/mx);
+  pl.aG=g;
+  $('player').hidden=false;$('pname').textContent=it.name;
+  startPlay(0);
+  $('player').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closePlayer(){
+  pl.on=false;stopSrc();pl.it=null;pl.bufA=pl.bufB=null;pl.pkA=pl.pkB=null;$('player').hidden=true;
+}
+function draw(){
+  const tok=++pl.tok,cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const d=new Uint8Array(pl.an.frequencyBinCount),nb=64;
+  (function loop(){
+    if(tok!==pl.tok)return;
+    if(pl.on&&curPos()>=pl.dur-0.02){pl.on=false;pl.off=0;stopSrc();}
+    updUI();
+    if(!pl.on)return;
+    pl.an.getByteFrequencyData(d);
+    g.clearRect(0,0,W,H);
+    g.fillStyle=pl.ab==='A'?'#f59e0b':'#22d3ee';
+    for(let i=0;i<nb;i++){
+      const a=Math.floor(Math.pow(d.length,i/nb)),b=Math.max(a+1,Math.floor(Math.pow(d.length,(i+1)/nb)));
+      let m=0;for(let k=a;k<b&&k<d.length;k++)if(d[k]>m)m=d[k];
+      const h=m/255*H;g.fillRect(i*W/nb+1,H-h,W/nb-2,h);
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+$('pp').onclick=()=>{if(!pl.it)return;pl.on?pausePlay():startPlay(pl.off>=pl.dur-0.05?0:pl.off);};
+$('ab').onclick=()=>setAB(pl.ab==='A'?'B':'A');
+$('lm').onchange=()=>setAB(pl.ab);
+$('seek').oninput=e=>seekTo(e.target.value/1000*pl.dur);
+$('wf').onclick=e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  seekTo((e.clientX-r.left)/r.width*pl.dur);
+};
+document.addEventListener('keydown',e=>{
+  if(!pl.it||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^(INPUT|SELECT|BUTTON|TEXTAREA)$/.test(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();$('pp').click();}
+  else if(e.code==='KeyA')setAB('A');
+  else if(e.code==='KeyB')setAB('B');
 });
 
-load();
-drawWave(new Float32Array(1000));
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ur'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  $('lang').textContent=lang==='ur'?'English':'اردو';
+  recUI();setBadge();setAB(pl.ab);renderList();
+}
+$('lang').onclick=()=>{lang=lang==='ur'?'en':'ur';localStorage.setItem('vs3_lang',lang);applyLang();};
 
+/* ---------- init (restore saved settings) ---------- */
+let st0=null;
+try{st0=JSON.parse(localStorage.getItem('vs4_set'));}catch(e){}
+if(!st0||typeof st0!=='object')st0=null;
+renderPre();
+if(st0){
+  if(st0.fmt)$('fmt').value=st0.fmt;
+  $('trim').checked=!!st0.trim;
+  $('hum').checked=st0.hum!==false;
+}
+setMode(st0&&st0.mode in MODES?st0.mode:'auto');
+if(st0&&mode==='manual'&&st0.v)setVals(st0.v);
+applyLang();
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
